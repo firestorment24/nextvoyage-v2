@@ -15,3 +15,21 @@ font-family: var(--font-serif);
 font-weight: 500;    
 color: #FFFFFF;    
 }  
+
+/* Keep the floating consultation control out of active overlays. */
+body:has([data-nv-navigation-open="true"]) .nv-discovery-float,
+body:has([data-nv-analytics-panel]) .nv-discovery-float {
+  display: none;
+}
+
+/* Keep every letter of the brand visible on small screens. Wrap rather than truncate. */
+.nv-wordmark {
+  font-size: clamp(0.75rem, 3.85vw, 1.25rem);
+  letter-spacing: 0.055em;
+  line-height: 1.2;
+  white-space: normal;
+  overflow-wrap: normal;
+}
+@media (min-width: 768px) {
+  .nv-wordmark { font-size: 1.5rem; letter-spacing: 0.15em; }
+}

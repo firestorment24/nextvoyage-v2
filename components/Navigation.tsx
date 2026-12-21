@@ -64,11 +64,11 @@ const [isOpen, setIsOpen] = useState(false);
 return (  
 <>  
 {/* Top Header Bar */}  
-<header className="fixed top-0 left-0 w-full z-50 bg-transparent px-4 py-4">  
+<header data-nv-navigation-open={isOpen} className="fixed top-0 left-0 w-full z-50 bg-transparent px-4 py-4">  
 <div className="w-full flex items-center justify-between">  
 <Link  
 href="/"  
-className="font-serif text-[#D4AF37] text-xl md:text-2xl tracking-[0.1em] md:tracking-[0.15em] uppercase hover:opacity-80 transition-opacity whitespace-nowrap overflow-hidden text-ellipsis mr-2"  
+className="nv-wordmark font-serif text-[#D4AF37] uppercase hover:opacity-80 transition-opacity mr-2 min-w-0"  
 >  
 NEXVOYAGE COLLECTIVE  
 </Link>
@@ -179,7 +179,7 @@ className="group flex items-baseline justify-between border-b border-white/5 py-
 {/* Pinned Action */}  
 <div className="shrink-0 border-t border-white/10 pt-5">  
 <Link  
-href="/inquiry"  
+href="/inquiry?source=navigation"  
 onClick={() => setIsOpen(false)}  
 className="flex items-center justify-between border border-[#D4AF37] px-5 py-4 text-[10px] uppercase tracking-[0.24em] text-[#D4AF37] transition-colors hover:bg-[#D4AF37] hover:text-black"  
 >  
