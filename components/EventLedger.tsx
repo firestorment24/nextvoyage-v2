@@ -452,10 +452,10 @@ function EventCard({ event, archive }: { event: EventItem; archive: boolean }) {
 
       {!archive && <div className="mt-6 border-t border-white/10 pt-6">  
         <Link  
-          href={`/inquiry?event=${encodeURIComponent(event.title)}`}  
+          href={{ pathname: "/inquiry", query: { source: "event-ledger", event: event.title, destination: event.location, ...(event.dateStatus === "verified" ? { dates: event.date } : {}) } }}  
           className="flex items-center gap-2 text-xs uppercase tracking-[0.15em] text-[#C5A059] transition-colors hover:text-white"  
         >  
-          Inquire About Curated Itinerary →  
+          Plan My Event Journey →  
         </Link>
       </div>}
     </article>  

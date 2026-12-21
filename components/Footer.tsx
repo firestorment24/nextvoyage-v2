@@ -96,7 +96,7 @@ Perspective
 </li>  
 <li>  
 <Link  
-href="/inquiry"  
+href="/inquiry?source=footer"  
 className="text-white/40 text-sm font-sans font-light hover:text-white transition-colors"  
 >  
 Begin Your Journey  

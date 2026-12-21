@@ -30,7 +30,7 @@ export default function CollectionsPage() {
         <div className="flex flex-1 flex-col p-7 md:p-8">
           <h2 className="font-serif text-3xl font-light text-[#D4AF37]">{collection.name}</h2>
           <p className="mt-4 flex-1 text-sm leading-relaxed text-white/75">{collection.description}</p>
-          <Link href={collection.href || `/inquiry?collection=${encodeURIComponent(collection.name)}`} className="mt-6 inline-flex border-t border-white/10 pt-5 text-xs uppercase tracking-wider text-[#D4AF37]">{collection.href ? 'Explore Collection' : 'Discuss Your Journey'} →</Link>
+          <Link href={collection.href || `/inquiry?source=collections&collection=${encodeURIComponent(collection.name)}`} className="mt-6 inline-flex border-t border-white/10 pt-5 text-xs uppercase tracking-wider text-[#D4AF37]">{collection.href ? 'Explore Collection' : 'Discuss Your Journey'} →</Link>
         </div>
       </article>)}
     </div>

@@ -179,7 +179,7 @@ className="group flex items-baseline justify-between border-b border-white/5 py-
 {/* Pinned Action */}  
 <div className="shrink-0 border-t border-white/10 pt-5">  
 <Link  
-href="/inquiry"  
+href="/inquiry?source=navigation"  
 onClick={() => setIsOpen(false)}  
 className="flex items-center justify-between border border-[#D4AF37] px-5 py-4 text-[10px] uppercase tracking-[0.24em] text-[#D4AF37] transition-colors hover:bg-[#D4AF37] hover:text-black"  
 >  

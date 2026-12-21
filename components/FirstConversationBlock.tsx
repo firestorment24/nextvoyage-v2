@@ -20,7 +20,10 @@ export default function FirstConversationBlock() {
           className="inline-flex items-center justify-center bg-[#D4AF37] text-black px-8 py-4 font-sans text-xs uppercase tracking-[0.2em] font-medium hover:bg-[#c5a059] transition-colors"  
         >  
           Schedule Discovery Call  
-        </Link>  
+        </Link>
+        <div className="mt-5">
+          <Link href="/inquiry?source=first-conversation" className="text-sm text-[#D4AF37] underline underline-offset-4">Share your travel plans first</Link>
+        </div>
       </div>  
     </section>  
   );  

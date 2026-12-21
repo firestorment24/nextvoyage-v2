@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';  
+import { useEffect, useState, useId, cloneElement, isValidElement, type ReactElement } from 'react';  
 import { Cormorant_Garamond, Inter } from 'next/font/google';
 
 const cormorant = Cormorant_Garamond({ subsets: ['latin'], weight: ['300', '400', '600'] });  
@@ -31,6 +31,15 @@ const AVIATION_CLASSES = [
   { value: 'private_airliner', label: 'Private — Airbus/BBJ' },  
 ];
 
+const ENTRY_SOURCES: Record<string, string> = {
+  'event-ledger': 'Event Ledger',
+  collections: 'Collections',
+  homepage: 'Homepage',
+  navigation: 'Navigation',
+  footer: 'Footer',
+  'first-conversation': 'First Conversation',
+};
+
 const HEAR_ABOUT = [  
   { value: '', label: 'Select' },  
   { value: 'referral', label: 'Personal Referral' },  
@@ -52,7 +61,7 @@ export default function InquiryPage() {
     occasion: '',  
     destinations: '',  
     travelWindow: '',  
-    partySize: '1',  
+    partySize: '',  
     aviationClass: '',  
     hearAbout: '',  
     notes: '',
@@ -63,20 +72,29 @@ export default function InquiryPage() {
   const [submitted, setSubmitted] = useState(false);  
   const [manifestId, setManifestId] = useState('');
   const [error, setError] = useState('');
+  const [entrySource, setEntrySource] = useState('Travel Inquiry');
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const event = params.get('event');
     const collection = params.get('collection');
-    if (event || collection) setForm(previous => ({ ...previous, journeyConcept: (event || collection || '').slice(0, 200), hearAbout: event ? 'event' : previous.hearAbout }));
+    const source = params.get('source') || (event ? 'event-ledger' : collection ? 'collections' : '');
+    setEntrySource(Object.hasOwn(ENTRY_SOURCES, source) ? ENTRY_SOURCES[source] : 'Travel Inquiry');
+    if (event || collection) setForm(previous => ({
+      ...previous,
+      journeyConcept: (event || collection || '').slice(0, 200),
+      destinations: event ? (params.get('destination') || '').slice(0, 200) : previous.destinations,
+      travelWindow: event ? (params.get('dates') || '').slice(0, 100) : previous.travelWindow,
+    }));
   }, []);
 
   const update = (field: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {  
-    setForm({ ...form, [field]: e.target.value });  
+    const value = e.target.value;
+    setForm(previous => ({ ...previous, [field]: value }));  
   };
 
   const handleSubmit = async (e: React.FormEvent) => {  
     e.preventDefault();  
-    if (!form.name || !form.email) return;  
+    if (submitting || !form.name.trim() || !form.email.trim()) return;  
     setSubmitting(true);
     setError('');
 
@@ -84,7 +102,7 @@ export default function InquiryPage() {
       const res = await fetch('/api/lead', {  
         method: 'POST',  
         headers: { 'Content-Type': 'application/json' },  
-        body: JSON.stringify({ ...form, notes: [form.journeyConcept && 'Journey interest: ' + form.journeyConcept, form.investmentRange && 'Investment range: ' + form.investmentRange, form.notes].filter(Boolean).join('\n') }),  
+        body: JSON.stringify({ ...form, source: entrySource, notes: [form.journeyConcept && 'Journey interest: ' + form.journeyConcept, form.investmentRange && 'Investment range: ' + form.investmentRange, form.notes].filter(Boolean).join('\n') }),  
       });  
       const data = await res.json();  
       if (res.ok && data.success) {  
@@ -123,8 +141,9 @@ export default function InquiryPage() {
             color: '#D4AF37', margin: '0 0 8px', letterSpacing: '0.08em',  
           }}>Inquiry Received</h1>  
           <p style={{ fontSize: 14, color: '#888', margin: '0 0 4px' }}>  
-            We will be in touch shortly.  
+            Thank you for sharing your travel vision. We will be in touch to discuss your next steps.  
           </p>  
+          <a href="https://cal.com/nexvoyagecollective/discovery-call" target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex border border-[#D4AF37] px-6 py-3 text-sm text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black">Schedule a discovery call</a>
           {manifestId && <p style={{ fontSize: 12, color: '#aaa', margin: '24px 0 0' }}>Reference: {manifestId}</p>}  
         </div>  
       </main>  
@@ -136,7 +155,7 @@ export default function InquiryPage() {
       minHeight: '100vh',  
       background: '#0A0A0A',  
       color: '#EAEAEA',  
-      padding: '96px 24px 64px',  
+      padding: '112px 24px 64px',  
       fontFamily: inter.style.fontFamily,  
     }}>  
       <div style={{ maxWidth: 560, margin: '0 auto' }}>  
@@ -146,46 +165,41 @@ export default function InquiryPage() {
             fontSize: 11, color: '#D4AF37', letterSpacing: '0.15em', textTransform: 'uppercase',  
             margin: '0 0 8px',  
           }}>  
-            Rachel — Reception & Orchestration  
+            NexVoyage Collective
           </p>  
           <h1 style={{  
             fontFamily: cormorant.style.fontFamily, fontSize: 32, fontWeight: 300,  
             color: '#EAEAEA', margin: 0, letterSpacing: '0.06em',  
           }}>  
             Begin Your Journey  
-          </h1>  
+          </h1>
+          <p className="mt-4 text-sm leading-relaxed text-white/75">Tell us what you are imagining. We will begin with a conversation about your priorities, preferred pace and travel investment, then curate the right options together.</p>
+          <p className="mt-4 text-sm text-white/70">Prefer to talk first? <a href="https://cal.com/nexvoyagecollective/discovery-call" target="_blank" rel="noopener noreferrer" className="text-[#D4AF37] underline underline-offset-4">Schedule a discovery call.</a></p>
         </div>
 
         <form onSubmit={handleSubmit}>  
           {/* Section: Traveler Profile */}  
-          <SectionTitle title="Traveler Profile" />
+          <SectionTitle title="How may we reach you?" />
 
           <Field label="Full Name" required>  
-            <input type="text" value={form.name} onChange={update('name')} placeholder="Full name" required />  
+            <input type="text" autoComplete="name" value={form.name} onChange={update('name')} placeholder="Full name" required />  
           </Field>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>  
+          <div>
             <Field label="Email" required>  
-              <input type="email" value={form.email} onChange={update('email')} placeholder="Email address" required />  
-            </Field>  
-            <Field label="Phone">  
-              <input type="tel" value={form.phone} onChange={update('phone')} placeholder="Phone number" />  
+              <input type="email" autoComplete="email" value={form.email} onChange={update('email')} placeholder="Email address" required />  
             </Field>  
           </div>
 
           {/* Section: Journey Details */}  
-          <SectionTitle title="Journey Details" />
-
-          <Field label="Occasion">  
-            <select value={form.occasion} onChange={update('occasion')}>  
-              {OCCASIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}  
-            </select>  
-          </Field>
+          <SectionTitle title="Your travel vision" />
+          <p className="mb-4 text-xs leading-relaxed text-white/60">Share what you know so far. All journey details are optional.</p>
 
           <Field label="Event or Collection">
             <input type="text" value={form.journeyConcept} onChange={update('journeyConcept')} placeholder="Optional" maxLength={200} />
           </Field>
 
+          {form.journeyConcept && <p className="mb-4 text-xs leading-relaxed text-white/60">A journey inquiry is not a reservation or confirmation of event admission. We will confirm arrangements with you.</p>}
           <Field label="Approximate total travel investment">
             <input type="text" value={form.investmentRange} onChange={update('investmentRange')} placeholder="e.g. $5,000–$8,000 or flexible" />
           </Field>
@@ -198,25 +212,36 @@ export default function InquiryPage() {
             <input type="text" value={form.travelWindow} onChange={update('travelWindow')} placeholder="e.g. September 2027" />  
           </Field>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>  
+          <div>
             <Field label="Party Size">  
               <input type="number" min={1} value={form.partySize} onChange={update('partySize')} />  
-            </Field>  
-            <Field label="Aviation Class">  
-              <select value={form.aviationClass} onChange={update('aviationClass')}>  
-                {AVIATION_CLASSES.map(a => <option key={a.value} value={a.value}>{a.label}</option>)}  
-              </select>  
             </Field>  
           </div>
 
           {/* Section: Additional Details */}  
-          <SectionTitle title="Additional Details" />
-
-          <Field label="How did you hear about us?">  
+          <details className="my-6 border-y border-white/15 py-4">
+            <summary className="cursor-pointer text-sm text-[#D4AF37] focus-visible:outline focus-visible:outline-[#D4AF37]">Add optional contact and travel preferences</summary>
+            <div className="mt-5 grid grid-cols-1 gap-x-4 sm:grid-cols-2">
+              <Field label="Phone">  
+              <input type="tel" autoComplete="tel" value={form.phone} onChange={update('phone')} placeholder="Phone number" />  
+            </Field>
+              <Field label="Occasion">  
+            <select value={form.occasion} onChange={update('occasion')}>  
+              {OCCASIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}  
+            </select>  
+          </Field>
+              <Field label="Aviation Class">  
+              <select value={form.aviationClass} onChange={update('aviationClass')}>  
+                {AVIATION_CLASSES.map(a => <option key={a.value} value={a.value}>{a.label}</option>)}  
+              </select>  
+            </Field>
+              <Field label="How did you hear about us?">  
             <select value={form.hearAbout} onChange={update('hearAbout')}>  
               {HEAR_ABOUT.map(h => <option key={h.value} value={h.value}>{h.label}</option>)}  
             </select>  
           </Field>
+            </div>
+          </details>
 
           <Field label="Preferences & Constraints">  
             <textarea rows={3} value={form.notes} onChange={update('notes')} placeholder="Any preferences, constraints, or details we should know..." style={{ resize: 'vertical' }} />  
@@ -224,14 +249,14 @@ export default function InquiryPage() {
 
           <p style={{ color: '#aaa', fontSize: 12, lineHeight: 1.6 }}>Please share travel preferences only. Passport, payment and other sensitive booking information are handled through Fora’s secure booking environment, not this inquiry form.</p>
           {error && <p role="alert" style={{ color: '#f5a8a8', fontSize: 14 }}>{error}</p>}
-          <button type="submit" disabled={submitting || !form.name || !form.email} style={{  
+          <button type="submit" disabled={submitting || !form.name.trim() || !form.email.trim()} style={{  
             width: '100%', marginTop: 32, padding: '14px 24px',  
             background: submitting ? '#1A1A1A' : '#D4AF37', color: submitting ? '#666' : '#0A0A0A',  
             border: 'none', borderRadius: 2, fontSize: 13, fontWeight: 600,  
             letterSpacing: '0.12em', textTransform: 'uppercase', cursor: submitting ? 'not-allowed' : 'pointer',  
             transition: 'all 0.2s',  
           }}>  
-            {submitting ? 'Submitting...' : 'Submit Inquiry'}  
+            {submitting ? 'Submitting…' : 'Request a Discovery Conversation'}  
           </button>  
         </form>
 
@@ -240,7 +265,7 @@ export default function InquiryPage() {
           textAlign: 'center', fontSize: 11, color: '#444', letterSpacing: '0.08em',  
           marginTop: 48, paddingTop: 24, borderTop: '1px solid #1A1A1A',  
         }}>  
-          Rachel — Reception & Orchestration · NexVoyage Collective  
+          NexVoyage Collective · Private Travel Advisory  
         </p>  
       </div>  
     </main>  
@@ -263,15 +288,17 @@ function SectionTitle({ title }: { title: string }) {
 }
 
 function Field({ label, required, children }: { label: string; required?: boolean; children: React.ReactNode }) {  
+  const id = useId();
+  const control = isValidElement(children) ? cloneElement(children as ReactElement<{ id?: string }>, { id }) : children;
   return (  
     <div style={{ marginBottom: 16 }}>  
-      <label style={{  
+      <label htmlFor={id} style={{  
         display: 'block', fontSize: 11, color: '#888', letterSpacing: '0.08em',  
         textTransform: 'uppercase', marginBottom: 6,  
       }}>  
         {label}{required && <span style={{ color: '#D4AF37', marginLeft: 4 }}>*</span>}  
       </label>  
-      {children}  
+      {control}  
       <style>{`  
         input, select, textarea {  
           width: 100%;  
@@ -281,7 +308,7 @@ function Field({ label, required, children }: { label: string; required?: boolea
           border-radius: 2px;  
           color: #EAEAEA;  
           font-family: ${inter.style.fontFamily};  
-          font-size: 14px;  
+          font-size: 16px;  
           outline: none;  
           transition: border-color 0.2s;  
           box-sizing: border-box;  

@@ -175,7 +175,7 @@ export default function HomePage() {
           </p>
           <p className="mx-auto mt-5 max-w-xl font-sans text-base text-white/85">Thoughtfully designed journeys, from milestone celebrations and refined cruises to meaningful cultural escapes.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-4 font-sans">
-            <Link href="/inquiry" className="bg-[#D4AF37] px-6 py-4 text-xs uppercase tracking-widest text-black">Begin Your Journey</Link>
+            <Link href="/inquiry?source=homepage" className="bg-[#D4AF37] px-6 py-4 text-xs uppercase tracking-widest text-black">Begin Your Journey</Link>
             <Link href="/collections" className="border border-[#D4AF37] px-6 py-4 text-xs uppercase tracking-widest text-[#D4AF37]">Explore the Collections</Link>
           </div>  
         </div>  
