@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Navigation from '@/components/Navigation';  
 import Footer from '@/components/Footer';  
 import DiscoveryCallCTA from '@/components/DiscoveryCallCTA';
+import WebsiteAnalytics from '@/components/WebsiteAnalytics';
 
 export const metadata: Metadata = {  
 metadataBase: new URL('https://nexvoyagecollective.com'),  
@@ -51,7 +52,8 @@ return (
       <Navigation />  
       {children}  
       <Footer />  
-      <DiscoveryCallCTA />  
+      <DiscoveryCallCTA />
+      <WebsiteAnalytics />  
     </body>  
   </html>  
 );  
