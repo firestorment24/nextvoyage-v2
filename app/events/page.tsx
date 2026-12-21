@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { connection } from 'next/server';
 import { ALL_EVENTS } from '@/lib/data/events';  
 import EventLedger from '@/components/EventLedger';
+import {EVENT_CONCEPTS} from '@/lib/data/commercial-experiences';
+import {eligibleEvent} from '@/lib/commercial-event-status';
 
 export const metadata: Metadata = {  
   title: 'The Event Ledger',
@@ -90,6 +92,7 @@ const CATEGORY_SECTIONS = [
 export default async function EventsPage() {
   await connection();
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });  
+  const experiences=EVENT_CONCEPTS.flatMap(concept=>{const event=eligibleEvent(ALL_EVENTS,concept.title,today);return event?[{concept,event}]:[]});
   return (  
     <main className="min-h-screen bg-[#0A0A0A] px-6 pb-24 pt-32 text-white selection:bg-[#C5A059]/30 md:px-12">  
       <div className="mx-auto max-w-6xl space-y-16">  
@@ -115,6 +118,11 @@ export default async function EventsPage() {
           </p>  
         </header>
 
+        {experiences.length>0 && <section className="space-y-6" aria-labelledby="curated-experiences">
+          <h2 id="curated-experiences" className="text-3xl font-light text-[#E5C976]">Explore curated event journeys</h2>
+          <p className="text-sm text-white/70">Planning concepts for selected verified upcoming events. Admission and availability are confirmed separately.</p>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{experiences.map(({concept,event})=><article key={concept.slug} className="flex flex-col gap-3 border border-white/15 bg-[#141414] p-5"><p className="text-xs text-[#E5C976]">{event.date} · {event.location}</p><h3 className="text-xl font-light text-white">{event.title}</h3><p className="flex-1 text-sm text-white/70">{concept.focus}</p><Link href={'/events/experiences/'+concept.slug} className="text-sm text-[#E5C976] underline underline-offset-4">Explore the travel concept →</Link></article>)}</div>
+        </section>}
         <EventLedger events={ALL_EVENTS} sections={CATEGORY_SECTIONS} today={today} />
 
         <section className="space-y-6 border-t border-white/10 pt-16 text-center">  

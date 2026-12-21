@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { markConfirmedInquiry } from '@/lib/website-analytics';  
+import { markConfirmedInquiry, isProduction } from '@/lib/website-analytics';  
 import { Cormorant_Garamond, Inter } from 'next/font/google';
 
 const cormorant = Cormorant_Garamond({ subsets: ['latin'], weight: ['300', '400', '600'] });  
@@ -65,7 +65,9 @@ export default function InquiryPage() {
   const [submitted, setSubmitted] = useState(false);  
   const [manifestId, setManifestId] = useState('');
   const [error, setError] = useState('');
+  const [previewMode,setPreviewMode] = useState(false);
   useEffect(() => {
+    setPreviewMode(!isProduction(window.location.hostname));
     const params = new URLSearchParams(window.location.search);
     const event = params.get('event');
     const collection = params.get('collection');
@@ -77,7 +79,8 @@ export default function InquiryPage() {
   };
 
   const handleSubmit = async (e: React.FormEvent) => {  
-    e.preventDefault();  
+    e.preventDefault();
+    if (!isProduction(window.location.hostname)) { setError('Preview only: no inquiry was submitted.'); return; }
     if (!form.name || !form.email) return;  
     setSubmitting(true);
     setError('');
@@ -161,6 +164,7 @@ export default function InquiryPage() {
           </h1>  
         </div>
 
+        {previewMode && <p role="status" style={{color:'#D4AF37',fontSize:14,lineHeight:1.6,marginBottom:24}}>Protected preview: inquiry submission is disabled. Please use sample preferences only.</p>}
         <form onSubmit={handleSubmit}>  
           {/* Section: Traveler Profile */}  
           <SectionTitle title="Traveler Profile" />
@@ -229,7 +233,7 @@ export default function InquiryPage() {
 
           <p style={{ color: '#aaa', fontSize: 12, lineHeight: 1.6 }}>Please share travel preferences only. Passport, payment and other sensitive booking information are handled through Fora’s secure booking environment, not this inquiry form.</p>
           {error && <p role="alert" style={{ color: '#f5a8a8', fontSize: 14 }}>{error}</p>}
-          <button type="submit" disabled={submitting || !form.name || !form.email} style={{  
+          <button type="submit" disabled={previewMode || submitting || !form.name || !form.email} style={{  
             width: '100%', marginTop: 32, padding: '14px 24px',  
             background: submitting ? '#1A1A1A' : '#D4AF37', color: submitting ? '#666' : '#0A0A0A',  
             border: 'none', borderRadius: 2, fontSize: 13, fontWeight: 600,  

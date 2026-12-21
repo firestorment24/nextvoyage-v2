@@ -8,6 +8,22 @@ export const PUBLIC_PAGES: Record<string, string> = {
   '/': 'NexVoyage Collective', '/collections': 'Travel Collections',
   '/events': 'The Event Ledger', '/holidays': 'Holiday Collection',
   '/services': 'Travel Services',
+  '/plan': 'Plan Your Journey',
+  '/collections/celebration': 'The Celebration Collection',
+  '/collections/romance': 'The Romance Collection',
+  '/collections/ocean': 'The Ocean Collection',
+  '/collections/heritage': 'The Heritage Collection',
+  '/collections/sanctuary': 'The Sanctuary Collection',
+  '/collections/collective': 'The Collective Collection',
+  '/collections/holiday': 'The Holiday Collection',
+  '/events/experiences/essence-festival': 'ESSENCE Festival Travel Experience',
+  '/events/experiences/erykah-badu': 'Erykah Badu Travel Experience',
+  '/events/experiences/afro-nation': 'Afro Nation Travel Experience',
+  '/events/experiences/tortuga': 'Tortuga Travel Experience',
+  '/events/experiences/jazz-fest': 'Jazz Fest Travel Experience',
+  '/events/experiences/bermuda-sailgp': 'Bermuda Sail Grand Prix Travel Experience',
+  '/events/experiences/atlanta-carnival': 'Atlanta Caribbean Carnival Travel Experience',
+  '/events/experiences/trinidad-carnival': 'Trinidad Carnival Travel Experience',
 };
 export const isPublicPage = (path: string) => Object.prototype.hasOwnProperty.call(PUBLIC_PAGES, path);
 export const isProduction = (hostname: string) => ['nexvoyagecollective.com','www.nexvoyagecollective.com'].includes(hostname);
@@ -41,7 +57,7 @@ export function resolveInteraction(path: string, data: Record<string,string|unde
   // Event titles are curated, public catalog labels supplied by EventCard, not search or form input.
   const title = data.nvTitle;
   const edition = data.nvEdition;
-  if (path === '/events' && category && CATEGORIES.includes(category)) {
+  if ((path === '/events' || path.startsWith('/events/experiences/')) && category && CATEGORIES.includes(category)) {
     if (data.nvAction === 'event_filter') result.push({name:'event_filter',params:{event_category:category}});
     if (['event_inquiry','event_source'].includes(data.nvAction || '') && category !== 'all' && title && title.length <= 100 && !/[\u0000-\u001f\u007f@]/.test(title) && (edition === 'upcoming' || edition === 'past')) {
       result.push({name:data.nvAction!,params:{event_category:category,event_title:title,event_edition:edition}});

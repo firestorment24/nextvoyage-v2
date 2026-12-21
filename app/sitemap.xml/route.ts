@@ -1,4 +1,7 @@
-import { NextResponse } from 'next/server'  
+import { NextResponse } from 'next/server'
+import {collectionPaths,EVENT_CONCEPTS} from '@/lib/data/commercial-experiences';
+import {ALL_EVENTS} from '@/lib/data/events';
+import {eligibleEvent,ledgerToday} from '@/lib/commercial-event-status';  
 
 
 const BASE_URL = 'https://nexvoyagecollective.com'
@@ -30,9 +33,10 @@ const staticRoutes = [
 ]  
 
 export async function GET() {  
+const routes=[...staticRoutes,...collectionPaths,'/plan',...EVENT_CONCEPTS.filter(c=>eligibleEvent(ALL_EVENTS,c.title,ledgerToday())).map(c=>'/events/experiences/'+c.slug)];
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>  
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">  
-${staticRoutes  
+${routes  
   .map(  
     (route) => `  
   <url>  
