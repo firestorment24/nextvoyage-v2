@@ -55,38 +55,58 @@ try:
             except Exception as e:
                 failures.append(f"{width}px {path}: {type(e).__name__}: {str(e)[:150]}")
                 print("FAIL", failures[-1], flush=True)
-    # Initial consent, decline, reopen, menu, and return to page state (local preview only).
-    measure(0, "/plan")
-    wait.until(lambda d: state()["panel"])
-    assert not state()["cta"], "CTA overlaps consent"
-    click_text("Decline")
-    wait.until(lambda d:state()["cta"] and not state()["panel"])
-    wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR,"header button"))).click()
-    wait.until(lambda d:state()["menu"]=="true" and not state()["cta"])
-    wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR,'#navigation-directory button[aria-label="Close menu"]'))).click()
-    wait.until(lambda d:state()["menu"]=="false" and state()["cta"])
-    click_text("Analytics preferences")
-    wait.until(lambda d:state()["panel"] and not state()["cta"])
-    click_text("Decline")
-    wait.until(lambda d:state()["cta"] and not state()["panel"] and not state()["ga"])
-    print("PASS overlay transitions", flush=True)
-    # Locally hosted replacement images, no external assets required.
-    measure(5, "/collections")
-    for p in ["/collections/ocean.webp","/collections/holiday.webp"]:
-        img = driver.find_element(By.CSS_SELECTOR, f'img[src="{p}"]')
-        driver.execute_script("arguments[0].scrollIntoView({block:'center'})",img)
-        wait.until(lambda d:d.execute_script("return arguments[0].complete && arguments[0].naturalWidth===1200",img))
-    print("PASS local collection imagery", flush=True)
-    measure(1, "/events")
-    click_text("Music")
-    wait.until(lambda d:d.find_element(By.XPATH,"//button[normalize-space(.)='Music']").get_attribute("aria-pressed")=="true")
-    print("PASS Event Ledger filter", flush=True)
-    measure(1, "/collections/ocean")
-    link=driver.find_element(By.CSS_SELECTOR,'main a[href^="/inquiry?collection="]')
-    link.click()
-    wait.until(lambda d:d.execute_script("return location.pathname==='/inquiry' && document.querySelector('input[placeholder=Optional]')?.value==='The Ocean Collection'"))
-    assert not driver.find_element(By.XPATH,"//button[normalize-space(.)='Submit Inquiry']").is_enabled()
-    print("PASS inquiry prefill and disabled submission", flush=True)
+    # Run each interactive check in a top-level tab rather than an embedded,
+    # potentially clipped review frame. Preserve actual WebDriver clicks.
+    driver.switch_to.default_content()
+    driver.set_window_size(450, 900)
+
+    def open_page(path):
+        driver.get(base + path)
+        wait.until(lambda d: d.execute_script("return document.readyState==='complete' && !!document.querySelector('main h1')"))
+
+    def overlay():
+        open_page("/plan")
+        wait.until(lambda d: state()["panel"])
+        assert not state()["cta"], "CTA overlaps consent"
+        click_text("Decline")
+        wait.until(lambda d:state()["cta"] and not state()["panel"])
+        wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR,"header button"))).click()
+        wait.until(lambda d:state()["menu"]=="true" and not state()["cta"])
+        wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR,'#navigation-directory button[aria-label="Close menu"]'))).click()
+        wait.until(lambda d:state()["menu"]=="false" and state()["cta"])
+        click_text("Analytics preferences")
+        wait.until(lambda d:state()["panel"] and not state()["cta"])
+        click_text("Decline")
+        wait.until(lambda d:state()["cta"] and not state()["panel"] and not state()["ga"])
+
+    def imagery():
+        open_page("/collections")
+        for p in ["/collections/ocean.webp","/collections/holiday.webp"]:
+            img = driver.find_element(By.CSS_SELECTOR, f'img[src="{p}"]')
+            driver.execute_script("arguments[0].scrollIntoView({block:'center'})",img)
+            wait.until(lambda d:d.execute_script("return arguments[0].complete && arguments[0].naturalWidth===1200",img))
+
+    def filter_events():
+        open_page("/events")
+        click_text("Music")
+        wait.until(lambda d:d.find_element(By.XPATH,"//button[normalize-space(.)='Music']").get_attribute("aria-pressed")=="true")
+
+    def inquiry():
+        open_page("/collections/ocean")
+        link=driver.find_element(By.CSS_SELECTOR,'main a[href^="/inquiry?collection="]')
+        link.click()
+        wait.until(lambda d:d.execute_script("return location.pathname==='/inquiry' && document.querySelector('input[placeholder=Optional]')?.value==='The Ocean Collection'"))
+        assert not driver.find_element(By.XPATH,"//button[normalize-space(.)='Submit Inquiry']").is_enabled()
+
+    for name, test in [("overlay transitions",overlay),("local collection imagery",imagery),("Event Ledger filter",filter_events),("inquiry prefill and disabled submission",inquiry)]:
+        try:
+            test()
+            print("PASS "+name, flush=True)
+        except Exception as e:
+            failures.append(name+": "+type(e).__name__+": "+str(e)[:150])
+            print("FAIL",failures[-1],flush=True)
+            try: print("State:",state(),flush=True)
+            except Exception: pass
     print(f"RESULT {engine} {count}/42 layout cases passed; {len(failures)} failed",flush=True)
     if failures: raise AssertionError("; ".join(failures))
 finally:
