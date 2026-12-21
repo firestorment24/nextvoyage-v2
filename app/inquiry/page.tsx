@@ -173,7 +173,7 @@ export default function InquiryPage() {
             <input type="text" value={form.name} onChange={update('name')} placeholder="Full name" required />  
           </Field>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>  
+          <div className="grid min-w-0 grid-cols-1 gap-0 sm:grid-cols-2 sm:gap-4">  
             <Field label="Email" required>  
               <input type="email" value={form.email} onChange={update('email')} placeholder="Email address" required />  
             </Field>  
@@ -207,7 +207,7 @@ export default function InquiryPage() {
             <input type="text" value={form.travelWindow} onChange={update('travelWindow')} placeholder="e.g. September 2027" />  
           </Field>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>  
+          <div className="grid min-w-0 grid-cols-1 gap-0 sm:grid-cols-2 sm:gap-4">  
             <Field label="Party Size">  
               <input type="number" min={1} value={form.partySize} onChange={update('partySize')} />  
             </Field>  

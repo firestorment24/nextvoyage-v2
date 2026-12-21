@@ -8,10 +8,10 @@ const HIDDEN_ON = ['/celebrating-her', '/inquiry'];
 export default function DiscoveryCallCTA() {  
 const pathname = usePathname();
 
-if (pathname && HIDDEN_ON.includes(pathname)) return null;
+if (pathname && (HIDDEN_ON.includes(pathname) || pathname.startsWith('/internal/'))) return null;
 
 return (  
-<div className="fixed bottom-4 right-4 z-50 sm:bottom-8 sm:right-8">  
+<div className="fixed bottom-16 right-4 z-50 sm:bottom-8 sm:right-8">  
 <Link  
 href="https://cal.com/nexvoyagecollective/discovery-call"  
 target="_blank"  

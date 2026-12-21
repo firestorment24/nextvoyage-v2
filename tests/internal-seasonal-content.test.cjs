@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs'), ts=require('typescript'), vm=require('node:vm');
+const exportsObj={};
+vm.runInNewContext(ts.transpileModule(fs.readFileSync('lib/internal-seasonal-content.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,{exports:exportsObj,JSON,Object});
+const parse=exportsObj.parseInternalSeasonalContent;
+const sample={version:1,publicationStatus:'internal_preview',title:'Sample title',subtitle:'Sample subtitle',sections:Array.from({length:3},()=>({title:'Example',text:'Draft text'}))};
+assert.equal(parse(JSON.stringify(sample)).title,'Sample title');
+for(const input of [undefined,'', 'invalid','null',JSON.stringify({...sample,publicationStatus:'published'}),JSON.stringify({...sample,title:'<b>test</b>'}),JSON.stringify({...sample,subtitle:'https://example.test'}),JSON.stringify({...sample,sections:[]}),JSON.stringify({...sample,extra:'no'}),JSON.stringify({...sample,title:'x'.repeat(101)})]) assert.equal(parse(input),null);
+assert.ok(fs.readFileSync('app/internal/wave-season/page.tsx','utf8').includes("process.env.VERCEL_GIT_COMMIT_REF!=='website-commercial-phase-iii'"));
+assert.ok(!fs.readFileSync('app/internal/wave-season/page.tsx','utf8').includes('NEXT_PUBLIC_NV_'));
+console.log('12 private content checks passed');
