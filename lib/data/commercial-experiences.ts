@@ -4,7 +4,7 @@ export type Collection = {
   destinations: string[]; related?: {href:string; label:string};
 };
 
-// Existing public website photography reused as editorial inspiration, not property promises.
+// Editorial inspiration, not property or vessel promises. Local ocean and holiday imagery is illustrative.
 export const COMMERCIAL_COLLECTIONS: Collection[] = [
   {slug:'celebration', name:'The Celebration Collection', headline:'Make the moment extraordinary.',
    description:'Luxury travel designed around milestone birthdays, reunions and celebrations worth remembering together.',
@@ -18,7 +18,7 @@ export const COMMERCIAL_COLLECTIONS: Collection[] = [
    destinations:['Italy','Caribbean','Costa Rica']},
   {slug:'ocean', name:'The Ocean Collection', headline:'A different way to see the world.',
    description:'Considered ocean, river and expedition voyages, curated around your preferred pace, ship experience and destinations.',
-   image:'https://cdn.marblism.com/FbN5RhzyLun.webp',imageAlt:'River voyage editorial inspiration',
+   image:'/collections/ocean.webp',imageAlt:'Illustrative luxury cruise ship sailing a golden-hour coastline',
    experiences:[{title:'Ocean voyages',detail:'Compare ship atmosphere, itinerary, cabin configuration and time ashore.'},{title:'River journeys',detail:'Explore smaller ports, cultural immersion and the rhythm of river travel.'},{title:'Expedition travel',detail:'Match discovery, comfort, accessibility and activity level to the right voyage.'}],
    destinations:['Mediterranean','European rivers','Alaska and polar regions']},
   {slug:'heritage', name:'The Heritage Collection', headline:'Travel with a deeper meaning.',
@@ -38,7 +38,7 @@ export const COMMERCIAL_COLLECTIONS: Collection[] = [
    destinations:['Caribbean','United States','Mediterranean']},
   {slug:'holiday', name:'The Holiday Collection', headline:'Make traditions your own.',
    description:'Festive escapes, seasonal journeys and thoughtful celebrations across the calendar.',
-   image:'https://images.unsplash.com/photo-1678364363146-d5745d65a36a?auto=format&fit=crop&w=1200&q=80',imageAlt:'Seasonal travel editorial inspiration',
+   image:'/collections/holiday.webp',imageAlt:'Illustrative snowy European holiday market at dusk',
    experiences:[{title:'Festive escapes',detail:'Explore seasonal destinations and distinctive local traditions.'},{title:'Family gatherings',detail:'Make room for celebration, rest and the needs of different generations.'},{title:'Seasonal getaways',detail:'Plan around climate, events and the atmosphere you want to enjoy.'}],
    destinations:['European winter markets','New York City','Caribbean'],related:{href:'/holidays',label:'Explore seasonal journeys'}}
 ];

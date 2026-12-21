@@ -11,7 +11,7 @@ const pathname = usePathname();
 if (pathname && (HIDDEN_ON.includes(pathname) || pathname.startsWith('/internal/'))) return null;
 
 return (  
-<div className="fixed bottom-16 right-4 z-50 sm:bottom-8 sm:right-8">  
+<div className="nv-discovery-float fixed bottom-16 right-4 z-50 sm:bottom-8 sm:right-8">  
 <Link  
 href="https://cal.com/nexvoyagecollective/discovery-call"  
 target="_blank"  

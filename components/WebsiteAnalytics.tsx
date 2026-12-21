@@ -130,7 +130,7 @@ export default function WebsiteAnalytics() {
   );
 
   return (
-    <aside aria-label="Website analytics preferences" className="fixed bottom-20 left-4 right-4 z-40 max-w-md border border-[#D4AF37]/50 bg-[#111] p-5 text-white shadow-lg sm:bottom-8 sm:right-auto">
+    <aside data-nv-analytics-panel aria-label="Website analytics preferences" className="fixed bottom-20 left-4 right-4 z-40 max-w-md border border-[#D4AF37]/50 bg-[#111] p-5 text-white shadow-lg sm:bottom-8 sm:right-auto">
       <h2 className="text-base font-medium text-[#D4AF37]">Website analytics</h2>
       <p className="mt-2 text-sm leading-relaxed text-white/80">With your permission, Google Analytics helps us understand visits, public collection and event interactions, campaign categories and confirmed inquiries when you return to a public page. Inquiry and private proposal pages are excluded from tracking. We never include form details or booking information in analytics events.</p>
       <a className="mt-2 inline-block text-xs text-[#D4AF37] underline underline-offset-4" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information</a>
