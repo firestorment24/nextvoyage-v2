@@ -12,7 +12,7 @@ title: 'Privacy Architecture & Data Sovereignty',
 description:  
   'Stewardship of client data under strict international compliance and discretion standards.',  
 effectiveDate: 'June 10, 2026',  
-lastUpdated: 'June 10, 2026',  
+lastUpdated: 'December 21, 2026',  
 introduction: [  
   'Privacy is not a policy at NexVoyage Collective; it is our primary architecture. We recognize that for our clientele, data is a vulnerability if not handled with absolute discretion. This document outlines our protocols for the protection of your digital and physical sovereignty.',  
 ],  
@@ -20,12 +20,10 @@ sections: [
   {  
     heading: '1. Information Acquisition',  
     paragraphs: [  
-      'We collect only the data essential for the execution of high-security itineraries.',  
+      'Our public website collects inquiry information needed to respond to travel requests. Sensitive identity, payment, and booking documentation is handled through Fora’s secure systems rather than through our public website.',  
     ],  
     bullets: [  
-      'Sovereign identifiers: Encrypted storage of government-issued credentials and legal identity markers.',  
-      'Behavioral information: Secure logging of travel preferences, health requirements, and lifestyle protocols to ensure seamless execution.',  
-      'Security metadata: Real-time tracking data is utilized exclusively for emergency response and is purged upon the conclusion of the journey.',  
+      'Please do not enter passport numbers, payment card details or other sensitive information in public website forms.',  
     ],  
   },  
   {  
@@ -48,7 +46,16 @@ sections: [
     ],  
   },  
   {  
-    heading: '5. Privacy Contact',  
+    heading: '5. Optional website analytics',
+    paragraphs: [
+      'With your affirmative permission, we use Google Analytics 4 to understand which of our public travel pages receive visits and to improve the website. Google may process cookies, device and browser information, and website interaction data as part of providing analytics.',
+      'Our analytics configuration limits page-view reporting to selected public pages and does not include inquiry form fields, booking details, private proposal routes or URL query strings in our configured events. Advertising personalization is disabled.',
+      'Analytics is optional. Select Decline to leave it off, or use Analytics preferences on our public travel pages to change your choice. Your choice is stored locally in your browser. Declining analytics does not restrict access to our website or travel services.',
+      'For information about how Google processes data, visit policies.google.com/technologies/partner-sites.',
+    ],
+  },
+  {
+    heading: '6. Privacy Contact',  
     paragraphs: [  
       'For questions or concerns regarding this Client Privacy Policy or our data-handling practices, contact:',  
       'NexVoyage Collective — Privacy Contact / Data Protection Officer',  
