@@ -1,6 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';  
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { markConfirmedInquiry } from '@/lib/website-analytics';  
 import { Cormorant_Garamond, Inter } from 'next/font/google';
 
 const cormorant = Cormorant_Garamond({ subsets: ['latin'], weight: ['300', '400', '600'] });  
@@ -87,7 +89,9 @@ export default function InquiryPage() {
         body: JSON.stringify({ ...form, notes: [form.journeyConcept && 'Journey interest: ' + form.journeyConcept, form.investmentRange && 'Investment range: ' + form.investmentRange, form.notes].filter(Boolean).join('\n') }),  
       });  
       const data = await res.json();  
-      if (res.ok && data.success) {  
+      if (res.ok && data.success) {
+        // No inquiry fields or identifiers enter analytics; no vendor call here.
+        try { markConfirmedInquiry(localStorage, sessionStorage, location.hostname); } catch { /* Optional analytics never blocks the inquiry. */ }  
         setManifestId(String(data.manifestId || data.dossier?.id || ''));  
         setSubmitted(true);
       } else { setError("We could not complete your inquiry. Please try again or email daryl.clark@fora.travel."); }  
@@ -125,6 +129,7 @@ export default function InquiryPage() {
           <p style={{ fontSize: 14, color: '#888', margin: '0 0 4px' }}>  
             We will be in touch shortly.  
           </p>  
+          <Link href="/" style={{ display:'inline-block', color:'#D4AF37', marginTop:24, fontSize:14 }}>Return to the website</Link>
           {manifestId && <p style={{ fontSize: 12, color: '#aaa', margin: '24px 0 0' }}>Reference: {manifestId}</p>}  
         </div>  
       </main>  

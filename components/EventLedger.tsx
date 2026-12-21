@@ -241,14 +241,14 @@ export default function EventLedger({
           <div className="-mx-1 overflow-x-auto pb-1">  
             <div className="flex min-w-max gap-2 px-1">  
               <FilterButton  
-                label="All Events"  
+                label="All Events" category="all"  
                 active={activeCategory === 'all'}  
                 onClick={() => updateFilters('all', query)}  
               />
 
               {sections.map((section) => (  
                 <FilterButton  
-                  key={section.category}  
+                  key={section.category} category={section.category}  
                   label={  
                     FILTER_LABELS[section.category] ||  
                     section.title  
@@ -329,11 +329,11 @@ export default function EventLedger({
 }
 
 function FilterButton({  
-  label,  
+  category, label,  
   active,  
   onClick,  
 }: {  
-  label: string;  
+  category: string; label: string;  
   active: boolean;  
   onClick: () => void;  
 }) {  
@@ -341,7 +341,7 @@ function FilterButton({
     <button  
       type="button"  
       onClick={onClick}  
-      aria-pressed={active}  
+      aria-pressed={active} data-nv-action="event_filter" data-nv-category={category}  
       className={`whitespace-nowrap border px-4 py-2.5 text-[10px] uppercase tracking-[0.16em] transition-colors ${  
         active  
           ? 'border-[#C5A059] bg-[#C5A059] text-black'  
@@ -408,7 +408,7 @@ function EventCard({ event, archive }: { event: EventItem; archive: boolean }) {
 
         <p className="text-[10px] uppercase tracking-wide text-white/60">
           {archive ? 'Past edition' : event.dateStatus === 'verified' ? 'Dates verified' + (event.verifiedOn ? ' · ' + event.verifiedOn : '') : 'Planning reference · reconfirm dates'}
-          {event.sourceUrl && <> · <a href={event.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-[#C5A059] underline">Event source</a></>}
+          {event.sourceUrl && <> · <a data-nv-action="event_source" data-nv-category={event.category} data-nv-title={event.title} data-nv-edition={archive ? "past" : "upcoming"} href={event.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-[#C5A059] underline">Event source</a></>}
         </p>
         <h3 className="text-xl font-normal text-white">  
           {event.title}  
@@ -452,6 +452,7 @@ function EventCard({ event, archive }: { event: EventItem; archive: boolean }) {
 
       {!archive && <div className="mt-6 border-t border-white/10 pt-6">  
         <Link  
+          data-nv-action="event_inquiry" data-nv-category={event.category} data-nv-title={event.title} data-nv-edition="upcoming"
           href={`/inquiry?event=${encodeURIComponent(event.title)}`}  
           className="flex items-center gap-2 text-xs uppercase tracking-[0.15em] text-[#C5A059] transition-colors hover:text-white"  
         >  

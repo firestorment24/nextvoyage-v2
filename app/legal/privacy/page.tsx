@@ -48,9 +48,9 @@ sections: [
   {  
     heading: '5. Optional website analytics',
     paragraphs: [
-      'With your affirmative permission, we use Google Analytics 4 to understand which of our public travel pages receive visits and to improve the website. Google may process cookies, device and browser information, and website interaction data as part of providing analytics.',
-      'Our analytics configuration limits page-view reporting to selected public pages and does not include inquiry form fields, booking details, private proposal routes or URL query strings in our configured events. Advertising personalization is disabled.',
-      'Analytics is optional. Select Decline to leave it off, or use Analytics preferences on our public travel pages to change your choice. Your choice is stored locally in your browser. Declining analytics does not restrict access to our website or travel services.',
+      'With your affirmative permission, we use Google Analytics 4 to understand public page visits, interactions with curated event and collection links, and campaign categories. We also measure a confirmed inquiry only when a consenting visitor returns to a public page after successful submission. Google may process cookies, device and browser information, and website interaction data as part of providing analytics.',
+      'Our analytics configuration limits page-view reporting to selected public pages and does not include inquiry form fields, booking details, private proposal routes, search terms, or raw URL query strings in our configured events. Only predefined campaign labels are accepted; a short-lived, non-identifying confirmation marker is stored in the browser session after a successful inquiry. Advertising personalization is disabled.',
+      'Analytics is optional. Select Decline to leave it off, or use Analytics preferences on our public travel pages to change your choice. Your choice is stored locally in your browser. Campaign labels are retained within the browser session only after consent. The confirmation marker is usable for 30 minutes and removed upon use or revocation. Declining analytics does not restrict access to our website or travel services.',
       'For information about how Google processes data, visit policies.google.com/technologies/partner-sites.',
     ],
   },
