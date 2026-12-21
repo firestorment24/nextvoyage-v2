@@ -407,8 +407,8 @@ function EventCard({ event, archive }: { event: EventItem; archive: boolean }) {
         </div>
 
         <p className="text-[10px] uppercase tracking-wide text-white/60">
-          {archive ? 'Past edition' : event.dateStatus === 'verified' ? 'Official dates verified' : 'Planning reference · reconfirm dates'}
-          {event.sourceUrl && <> · <a href={event.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-[#C5A059] underline">Official source</a></>}
+          {archive ? 'Past edition' : event.dateStatus === 'verified' ? 'Dates verified' + (event.verifiedOn ? ' · ' + event.verifiedOn : '') : 'Planning reference · reconfirm dates'}
+          {event.sourceUrl && <> · <a href={event.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-[#C5A059] underline">Event source</a></>}
         </p>
         <h3 className="text-xl font-normal text-white">  
           {event.title}  
