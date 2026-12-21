@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';  
+import { useEffect, useState } from 'react';  
 import { Cormorant_Garamond, Inter } from 'next/font/google';
 
 const cormorant = Cormorant_Garamond({ subsets: ['latin'], weight: ['300', '400', '600'] });  
@@ -21,6 +21,8 @@ const OCCASIONS = [
 
 const AVIATION_CLASSES = [  
   { value: '', label: 'Prefer not to specify' },  
+  { value: 'commercial_economy', label: 'Commercial Economy' },
+  { value: 'premium_economy', label: 'Premium Economy' },
   { value: 'commercial_first', label: 'Commercial First Class' },  
   { value: 'commercial_business', label: 'Commercial Business' },  
   { value: 'private_light', label: 'Private — Light Jet' },  
@@ -33,6 +35,8 @@ const HEAR_ABOUT = [
   { value: '', label: 'Select' },  
   { value: 'referral', label: 'Personal Referral' },  
   { value: 'search', label: 'Web Search' },  
+  { value: 'facebook', label: 'Facebook' },
+  { value: 'messenger', label: 'Messenger' },
   { value: 'instagram', label: 'Instagram' },  
   { value: 'linkedin', label: 'LinkedIn' },  
   { value: 'event', label: 'Event / Gathering' },  
@@ -51,11 +55,20 @@ export default function InquiryPage() {
     partySize: '1',  
     aviationClass: '',  
     hearAbout: '',  
-    notes: '',  
+    notes: '',
+    investmentRange: '',
+    journeyConcept: '',  
   });  
   const [submitting, setSubmitting] = useState(false);  
   const [submitted, setSubmitted] = useState(false);  
   const [manifestId, setManifestId] = useState('');
+  const [error, setError] = useState('');
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const event = params.get('event');
+    const collection = params.get('collection');
+    if (event || collection) setForm(previous => ({ ...previous, journeyConcept: (event || collection || '').slice(0, 200), hearAbout: event ? 'event' : previous.hearAbout }));
+  }, []);
 
   const update = (field: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {  
     setForm({ ...form, [field]: e.target.value });  
@@ -65,20 +78,22 @@ export default function InquiryPage() {
     e.preventDefault();  
     if (!form.name || !form.email) return;  
     setSubmitting(true);
+    setError('');
 
     try {  
       const res = await fetch('/api/lead', {  
         method: 'POST',  
         headers: { 'Content-Type': 'application/json' },  
-        body: JSON.stringify(form),  
+        body: JSON.stringify({ ...form, notes: [form.journeyConcept && 'Journey interest: ' + form.journeyConcept, form.investmentRange && 'Investment range: ' + form.investmentRange, form.notes].filter(Boolean).join('\n') }),  
       });  
       const data = await res.json();  
-      if (data.success) {  
-        setManifestId(data.manifestId);  
-        setSubmitted(true);  
-      }  
+      if (res.ok && data.success) {  
+        setManifestId(String(data.manifestId || data.dossier?.id || ''));  
+        setSubmitted(true);
+      } else { setError("We could not complete your inquiry. Please try again or email daryl.clark@fora.travel."); }  
     } catch (err) {  
-      console.error(err);  
+      console.error(err);
+      setError("We could not complete your inquiry. Please try again or email daryl.clark@fora.travel.");  
     } finally {  
       setSubmitting(false);  
     }  
@@ -110,9 +125,7 @@ export default function InquiryPage() {
           <p style={{ fontSize: 14, color: '#888', margin: '0 0 4px' }}>  
             We will be in touch shortly.  
           </p>  
-          <p style={{ fontSize: 12, color: '#666', margin: '24px 0 0' }}>  
-            Reference: {manifestId}  
-          </p>  
+          {manifestId && <p style={{ fontSize: 12, color: '#aaa', margin: '24px 0 0' }}>Reference: {manifestId}</p>}  
         </div>  
       </main>  
     );  
@@ -123,7 +136,7 @@ export default function InquiryPage() {
       minHeight: '100vh',  
       background: '#0A0A0A',  
       color: '#EAEAEA',  
-      padding: '80px 24px 40px',  
+      padding: '96px 24px 64px',  
       fontFamily: inter.style.fontFamily,  
     }}>  
       <div style={{ maxWidth: 560, margin: '0 auto' }}>  
@@ -169,12 +182,20 @@ export default function InquiryPage() {
             </select>  
           </Field>
 
+          <Field label="Event or Collection">
+            <input type="text" value={form.journeyConcept} onChange={update('journeyConcept')} placeholder="Optional" maxLength={200} />
+          </Field>
+
+          <Field label="Approximate total travel investment">
+            <input type="text" value={form.investmentRange} onChange={update('investmentRange')} placeholder="e.g. $5,000–$8,000 or flexible" />
+          </Field>
+
           <Field label="Destinations of Interest">  
             <input type="text" value={form.destinations} onChange={update('destinations')} placeholder="e.g. Maldives, Kyoto, Tuscany" />  
           </Field>
 
           <Field label="Preferred Travel Window">  
-            <input type="text" value={form.travelWindow} onChange={update('travelWindow')} placeholder="e.g. September 2026" />  
+            <input type="text" value={form.travelWindow} onChange={update('travelWindow')} placeholder="e.g. September 2027" />  
           </Field>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>  
@@ -201,6 +222,8 @@ export default function InquiryPage() {
             <textarea rows={3} value={form.notes} onChange={update('notes')} placeholder="Any preferences, constraints, or details we should know..." style={{ resize: 'vertical' }} />  
           </Field>
 
+          <p style={{ color: '#aaa', fontSize: 12, lineHeight: 1.6 }}>Please share travel preferences only. Passport, payment and other sensitive booking information are handled through Fora’s secure booking environment, not this inquiry form.</p>
+          {error && <p role="alert" style={{ color: '#f5a8a8', fontSize: 14 }}>{error}</p>}
           <button type="submit" disabled={submitting || !form.name || !form.email} style={{  
             width: '100%', marginTop: 32, padding: '14px 24px',  
             background: submitting ? '#1A1A1A' : '#D4AF37', color: submitting ? '#666' : '#0A0A0A',  

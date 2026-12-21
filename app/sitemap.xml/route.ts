@@ -14,7 +14,10 @@ const staticRoutes = [
 '/perspective',  
 '/selected-engagements',  
 '/private-client-partners',  
-'/events',  
+'/events',
+'/collections',
+'/holidays',
+'/celebrating-her',  
 '/how-it-works',  
 '/collective',  
 '/roi-of-rest',  
@@ -34,7 +37,7 @@ ${staticRoutes
     (route) => `  
   <url>  
     <loc>${BASE_URL}${route}</loc>  
-    <lastmod>2026-08-13</lastmod>  
+  
     <changefreq>monthly</changefreq>  
     <priority>${route === '' ? '1.0' : '0.8'}</priority>  
   </url>`  

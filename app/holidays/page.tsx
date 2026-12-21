@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {  
-  title: 'The Holiday Collection | NexVoyage Collective',  
+  title: 'The Holiday Collection',  
   description:  
     'A curated holiday travel collection for Thanksgiving, Christmas, and New Year’s — from Tuscan estates and alpine retreats to private island escapes.',  
   alternates: {  
@@ -84,11 +84,11 @@ const images = {
 const holidayCollections: HolidayCollection[] = [  
   {  
     key: 'thanksgiving',  
-    eyebrow: 'November 26, 2026',  
+    eyebrow: 'November 25, 2027',  
     title: 'Thanksgiving, Reimagined',  
     description:  
       'A long weekend shaped around family, generous tables, historic settings, and time that does not feel over-programmed.',  
-    planningWindow: 'Three to four nights · November 25–29, 2026',  
+    planningWindow: 'Three to four nights · November 24–28, 2027',  
     image: images.charleston,  
     imageAlt:  
       'Tree-lined historic street in Charleston, South Carolina',  
@@ -165,11 +165,11 @@ const holidayCollections: HolidayCollection[] = [
   },  
   {  
     key: 'christmas',  
-    eyebrow: 'December 2026',  
+    eyebrow: 'December 2027',  
     title: 'A Storybook Christmas',  
     description:  
       'A collection of glowing streets, decorated estates, mountain air, old-world traditions, and the kind of atmosphere that makes the season feel genuinely different.',  
-    planningWindow: 'Four to seven nights · December 19–27, 2026',  
+    planningWindow: 'Four to seven nights · December 19–27, 2027',  
     image: images.asheville,  
     imageAlt:  
       'Christmas tree and holiday decorations inside the Biltmore Estate library in Asheville',  
@@ -274,11 +274,11 @@ const holidayCollections: HolidayCollection[] = [
   },  
   {  
     key: 'new-year',  
-    eyebrow: 'December 31, 2026 – January 1, 2027',  
+    eyebrow: 'December 31, 2027 – January 1, 2028',  
     title: 'Midnight, Elevated',  
     description:  
       'Not every New Year deserves a crowded square or a louder room. Some are better marked by a private dinner, a spa morning, champagne, and a destination with its own point of view.',  
-    planningWindow: 'Festive stays · December 27, 2026–January 3, 2027 · Minimum stays vary',  
+    planningWindow: 'Festive stays · December 27, 2027–January 3, 2028 · Minimum stays vary',  
     image: images.miami,  
     imageAlt:  
       'Miami waterfront skyline viewed across Biscayne Bay',  
@@ -447,7 +447,7 @@ export default function HolidaysPage() {
           </h1>
 
           <p className="mx-auto mt-8 max-w-2xl text-base font-light leading-relaxed text-white/70 md:text-lg">  
-            Three seasons. A considered set of ways to gather, restore, and  
+            Plan ahead for the 2027 festive season. A considered set of ways to gather, restore, and  
             mark the turn of the year.  
           </p>
 

@@ -3,29 +3,11 @@
 import Link from 'next/link';  
 import {  
   usePathname,  
-  useRouter,  
   useSearchParams,  
 } from 'next/navigation';  
 import { useMemo } from 'react';
 
-const CTA_URL =  
-  'https://cal.com/nexvoyagecollective/discovery-call';
-
-export interface ScheduleItem {  
-  date: string;  
-  location: string;  
-}
-
-export interface EventItem {  
-  date: string;  
-  title: string;  
-  location: string;  
-  subtitle?: string;  
-  description?: string;  
-  category: string;  
-  featured?: boolean;  
-  schedule?: ScheduleItem[];  
-}
+import type { EventItem } from '@/lib/data/events';
 
 export interface EventCategorySection {  
   category: string;  
@@ -35,7 +17,8 @@ export interface EventCategorySection {
 
 interface EventLedgerProps {  
   events: EventItem[];  
-  sections: EventCategorySection[];  
+  sections: EventCategorySection[];
+  today: string;  
 }
 
 const FILTER_LABELS: Record<string, string> = {  
@@ -57,14 +40,29 @@ const FILTER_LABELS: Record<string, string> = {
 
 export default function EventLedger({  
   events,  
-  sections,  
+  sections,
+  today,
 }: EventLedgerProps) {  
-  const router = useRouter();  
   const pathname = usePathname();  
   const searchParams = useSearchParams();
 
   const requestedCategory = searchParams.get('category') || 'all';  
   const query = searchParams.get('q') || '';
+  const archive = searchParams.get('view') === 'past';
+  const year = searchParams.get('year') || 'all';
+  const month = searchParams.get('month') || 'all';
+  const years = Array.from(new Set(events.flatMap(event => event.date.match(/20\d{2}/g) || []))).sort();
+  const scopedEvents = useMemo(() => events.filter(event => {
+    const isPast = !!event.endDate && event.endDate < today;
+    if (archive !== isPast) return false;
+    if (year !== 'all' && !event.date.includes(year)) return false;
+    if (month !== 'all' && event.startDate?.slice(5, 7) !== month) return false;
+    return true;
+  }).sort((a, b) => {
+    const aDate = a.startDate || '9999-12-31';
+    const bDate = b.startDate || '9999-12-31';
+    return archive ? bDate.localeCompare(aDate) : aDate.localeCompare(bDate);
+  }), [events, archive, today, year, month]);
 
   const validCategories = useMemo(  
     () => new Set(sections.map((section) => section.category)),  
@@ -80,7 +78,7 @@ export default function EventLedger({
   const filteredEvents = useMemo(() => {  
     const normalizedQuery = query.trim().toLowerCase();
 
-    return events.filter((event) => {  
+    return scopedEvents.filter((event) => {  
       const matchesCategory =  
         activeCategory === 'all' ||  
         event.category === activeCategory;
@@ -106,7 +104,7 @@ export default function EventLedger({
 
       return searchableText.includes(normalizedQuery);  
     });  
-  }, [activeCategory, events, query]);
+  }, [activeCategory, scopedEvents, query]);
 
   const visibleSections = useMemo(() => {  
     return sections  
@@ -117,10 +115,9 @@ export default function EventLedger({
       )  
       .map((section) => ({  
         ...section,  
-        events: events.filter(  
+        events: filteredEvents.filter(  
           (event) =>  
-            event.category === section.category &&  
-            filteredEvents.includes(event),  
+            event.category === section.category,  
         ),  
       }))  
       .filter((section) => section.events.length > 0);  
@@ -132,7 +129,7 @@ export default function EventLedger({
   ]);
 
   const hasFilters =  
-    activeCategory !== 'all' || query.trim().length > 0;
+    activeCategory !== 'all' || query.trim().length > 0 || archive || year !== 'all' || month !== 'all';
 
   function updateFilters(  
     nextCategory: string,  
@@ -146,8 +143,8 @@ export default function EventLedger({
       params.set('category', nextCategory);  
     }
 
-    if (nextQuery.trim()) {  
-      params.set('q', nextQuery.trim());  
+    if (nextQuery) {  
+      params.set('q', nextQuery);  
     } else {  
       params.delete('q');  
     }
@@ -156,11 +153,18 @@ export default function EventLedger({
       ? `${pathname}?${params.toString()}`  
       : pathname;
 
-    router.replace(nextUrl, { scroll: false });  
+    window.history.replaceState(null, '', nextUrl);  
+  }
+
+  function setFacet(key: string, value: string) {
+    const params = new URLSearchParams(searchParams.toString());
+    if (value === 'all' || value === 'upcoming') params.delete(key);
+    else params.set(key, value);
+    window.history.replaceState(null, '', params.size ? `${pathname}?${params}` : pathname);
   }
 
   function clearFilters() {  
-    router.replace(pathname, { scroll: false });  
+    window.history.replaceState(null, '', pathname);  
   }
 
   return (  
@@ -181,7 +185,7 @@ export default function EventLedger({
                 <span className="text-white">  
                   {filteredEvents.length}  
                 </span>{' '}  
-                of {events.length} events  
+                of {scopedEvents.length} {archive ? "past" : "upcoming or undated"} events  
               </p>  
             </div>
 
@@ -214,6 +218,24 @@ export default function EventLedger({
                 ⌕  
               </span>  
             </div>  
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <label className="text-xs text-white/70">Event window
+              <select value={archive ? 'past' : 'upcoming'} onChange={e => setFacet('view', e.target.value)} className="mt-2 w-full border border-white/15 bg-[#111111] px-3 py-3 text-white">
+                <option value="upcoming">Upcoming &amp; to be confirmed</option><option value="past">Past events archive</option>
+              </select>
+            </label>
+            <label className="text-xs text-white/70">Year
+              <select value={year} onChange={e => setFacet('year', e.target.value)} className="mt-2 w-full border border-white/15 bg-[#111111] px-3 py-3 text-white">
+                <option value="all">All years</option>{years.map(y => <option key={y} value={y}>{y}</option>)}
+              </select>
+            </label>
+            <label className="text-xs text-white/70">Starting month
+              <select value={month} onChange={e => setFacet('month', e.target.value)} className="mt-2 w-full border border-white/15 bg-[#111111] px-3 py-3 text-white">
+                <option value="all">All months</option>{['January','February','March','April','May','June','July','August','September','October','November','December'].map((m,i) => <option key={m} value={String(i+1).padStart(2,'0')}>{m}</option>)}
+              </select>
+            </label>
           </div>
 
           <div className="-mx-1 overflow-x-auto pb-1">  
@@ -274,7 +296,7 @@ export default function EventLedger({
               key={section.category}  
               title={section.title}  
               icon={section.icon}  
-              events={section.events}  
+              events={section.events} archive={archive}  
             />  
           ))}  
         </div>  
@@ -334,11 +356,13 @@ function FilterButton({
 function EventSection({  
   title,  
   icon,  
-  events,  
-}: {  
+  events,
+  archive,
+}: {
   title: string;  
   icon: string;  
-  events: EventItem[];  
+  events: EventItem[];
+  archive: boolean;
 }) {  
   return (  
     <section className="space-y-8">  
@@ -356,7 +380,7 @@ function EventSection({
         {events.map((event, index) => (  
           <EventCard  
             key={`${event.title}-${index}`}  
-            event={event}  
+            event={event} archive={archive}  
           />  
         ))}  
       </div>  
@@ -364,7 +388,7 @@ function EventSection({
   );  
 }
 
-function EventCard({ event }: { event: EventItem }) {  
+function EventCard({ event, archive }: { event: EventItem; archive: boolean }) {  
   return (  
     <article  
       className={`flex flex-col justify-between border border-white/10 bg-[#111111] p-6 transition-colors hover:border-[#C5A059]/40 ${  
@@ -382,6 +406,10 @@ function EventCard({ event }: { event: EventItem }) {
           )}  
         </div>
 
+        <p className="text-[10px] uppercase tracking-wide text-white/60">
+          {archive ? 'Past edition' : event.dateStatus === 'verified' ? 'Official dates verified' : 'Planning reference · reconfirm dates'}
+          {event.sourceUrl && <> · <a href={event.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-[#C5A059] underline">Official source</a></>}
+        </p>
         <h3 className="text-xl font-normal text-white">  
           {event.title}  
         </h3>
@@ -422,16 +450,14 @@ function EventCard({ event }: { event: EventItem }) {
         )}  
       </div>
 
-      <div className="mt-6 border-t border-white/10 pt-6">  
+      {!archive && <div className="mt-6 border-t border-white/10 pt-6">  
         <Link  
-          href={CTA_URL}  
-          target="_blank"  
-          rel="noopener noreferrer"  
+          href={`/inquiry?event=${encodeURIComponent(event.title)}`}  
           className="flex items-center gap-2 text-xs uppercase tracking-[0.15em] text-[#C5A059] transition-colors hover:text-white"  
         >  
           Inquire About Curated Itinerary →  
-        </Link>  
-      </div>  
+        </Link>
+      </div>}
     </article>  
   );  
 }  

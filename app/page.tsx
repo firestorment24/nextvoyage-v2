@@ -8,22 +8,22 @@ import SeasonalSpotlight from '@/components/SeasonalSpotlight';
 const partners = [  
   {  
     name: 'FORA TRAVEL',  
-    label: 'Flagship Partner',  
+    label: 'Advisor affiliation',  
     font: 'font-serif tracking-tighter',  
   },  
   {  
     name: 'VIRTUOSO',  
-    label: 'Preferred Network',  
+    label: 'Travel network',  
     font: 'font-sans tracking-widest uppercase',  
   },  
   {  
     name: 'AMAN',  
-    label: 'Preferred Partner',  
+    label: 'Partner program',  
     font: 'font-serif tracking-widest',  
   },  
   {  
     name: 'FOUR SEASONS',  
-    label: 'Preferred Partner',  
+    label: 'Partner program',  
     font: 'font-sans tracking-tight uppercase',  
   },  
   {  
@@ -33,7 +33,7 @@ const partners = [
   },  
   {  
     name: 'ROSEWOOD',  
-    label: 'Elite Member',  
+    label: 'Elite program',  
     font: 'font-sans tracking-widest uppercase',  
   },  
   {  
@@ -53,7 +53,7 @@ const partners = [
   },  
   {  
     name: 'AUBERGE',  
-    label: 'Preferred Partner',  
+    label: 'Partner program',  
     font: 'font-sans tracking-widest uppercase',  
   },  
   {  
@@ -171,8 +171,13 @@ export default function HomePage() {
           </h1>
 
           <p className="font-sans text-lg font-light uppercase tracking-[0.4em] text-white/70 md:text-xl">  
-            Private Sanctuaries &amp; Bespoke Journeys  
-          </p>  
+            Private Sanctuaries &amp; Bespoke Journeys
+          </p>
+          <p className="mx-auto mt-5 max-w-xl font-sans text-base text-white/85">Thoughtfully designed journeys, from milestone celebrations and refined cruises to meaningful cultural escapes.</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-4 font-sans">
+            <Link href="/inquiry" className="bg-[#D4AF37] px-6 py-4 text-xs uppercase tracking-widest text-black">Begin Your Journey</Link>
+            <Link href="/collections" className="border border-[#D4AF37] px-6 py-4 text-xs uppercase tracking-widest text-[#D4AF37]">Explore the Collections</Link>
+          </div>  
         </div>  
       </section>
 
@@ -204,18 +209,11 @@ export default function HomePage() {
             <div className="h-px w-12 bg-[#D4AF37]/50" />
 
             <p className="font-sans text-sm font-light leading-relaxed text-white/70 md:text-base">  
-              Two decades navigating the world&apos;s most demanding  
-              itineraries — from sub-polar archipelagos to private  
-              concessions in the Okavango. NexVoyage Collective was built on a  
-              singular thesis: true luxury isn&apos;t about where you go, but  
-              how you arrive.  
+              Advising travelers since 2006, I founded NexVoyage Collective in 2020 to bring a more personal, considered approach to travel. True luxury is the freedom to experience the journey without managing every detail.  
             </p>
 
             <p className="font-sans text-sm font-light leading-relaxed text-white/70 md:text-base">  
-              Our background spans private security routing, off-market estate  
-              sourcing, and family office travel stewardship — translating  
-              complex, detail-sensitive logistics into the invisible  
-              choreography that defines a seamless journey.  
+              As a Fora-affiliated travel advisor, I bring together thoughtful hotel selection, cruise expertise, local experiences and seamless planning, with a single point of contact throughout your journey.  
             </p>  
           </div>  
         </div>  
@@ -224,8 +222,9 @@ export default function HomePage() {
       {/* Global Alliance */}  
       <section className="mx-auto max-w-6xl px-6 py-24">  
         <h2 className="mb-16 text-center font-sans text-xs uppercase tracking-[0.3em] text-white/40">  
-          The Global Alliance  
+          The Global Alliance
         </h2>
+        <p className="mx-auto mb-10 max-w-2xl text-center font-sans text-sm text-white/70">Select partner programs may be accessed through Fora; eligibility, privileges and availability are confirmed for each booking.</p>
 
         <div className="grid grid-cols-2 gap-x-8 gap-y-16 md:grid-cols-4">  
           {partners.map((partner) => (  

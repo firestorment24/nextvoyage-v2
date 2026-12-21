@@ -3,7 +3,8 @@
 import { useState } from 'react';  
 import Link from 'next/link';
 
-const featured = [  
+const featured = [
+{ name: 'Explore the Collections', path: '/collections', subtitle: 'Find your kind of journey' },
 {  
 name: 'Celebrating Her',  
 path: '/celebrating-her',  
@@ -73,7 +74,9 @@ NEXVOYAGE COLLECTIVE
 </Link>
 
 <button  
-onClick={() => setIsOpen(!isOpen)}  
+onClick={() => setIsOpen(!isOpen)}
+aria-expanded={isOpen}
+aria-controls="navigation-directory"  
 className="text-[#D4AF37] text-xs uppercase tracking-[0.2em] font-medium px-4 py-2 hover:opacity-80 transition-opacity flex items-center gap-2 bg-black/40 border border-[#D4AF37]/30 backdrop-blur-sm shrink-0"  
 >  
 <span>{isOpen ? 'Close' : 'Menu'}</span>  
@@ -91,7 +94,7 @@ className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm transition-opacity"
 )}
 
 {/* Right-Side Slide-Out Drawer */}  
-<div  
+<div id="navigation-directory" inert={!isOpen} aria-hidden={!isOpen}
 className={`fixed top-0 right-0 h-full w-full max-w-md z-50 bg-[#2A2A2A] border-l border-[#D4AF37]/20 shadow-2xl transform transition-transform duration-300 ease-in-out flex flex-col p-8 md:p-10 ${  
       isOpen ? 'translate-x-0' : 'translate-x-full'  
     }`}  
@@ -186,7 +189,7 @@ className="flex items-center justify-between border border-[#D4AF37] px-5 py-4 t
 
 <div className="mt-4 flex items-center justify-between text-[10px] text-white/35">  
 <span>Private • Discreet • Curated</span>  
-<span>© 2026</span>  
+<span>© {new Date().getFullYear()}</span>  
 </div>  
 </div>  
 </div>  

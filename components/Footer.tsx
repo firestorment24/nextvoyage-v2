@@ -40,6 +40,14 @@ The Mandate
 </li>  
 <li>  
 <Link  
+href="/collections"  
+className="text-white/40 text-sm font-sans font-light hover:text-white transition-colors"  
+>  
+Explore the Collections  
+</Link>  
+</li>  
+<li>  
+<Link  
 href="/celebrating-her"  
 className="text-white/40 text-sm font-sans font-light hover:text-white transition-colors"  
 >  
@@ -125,9 +133,10 @@ Discovery Call
 href="mailto:daryl.clark@fora.travel"  
 className="text-white/40 text-sm font-sans font-light hover:text-white transition-colors"  
 >  
-Email  
-</a>  
-</li>  
+Email
+</a>
+</li>
+<li><a href="tel:+18135358059" className="text-white/60 text-sm font-sans hover:text-white">813-535-8059</a></li>  
 </ul>  
 </div>
 
