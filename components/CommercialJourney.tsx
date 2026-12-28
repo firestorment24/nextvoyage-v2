@@ -16,3 +16,10 @@ export function ExperienceTiles({items,heading='Ways to experience it'}:{items:{
   </section>
 }
 export function PlanningNote() { return <p className="text-sm leading-relaxed text-white/65">Every journey is individually quoted and subject to availability. Travel, admission, hospitality and preferred-partner benefits are confirmed before booking; nothing shown is held or guaranteed.</p> }
+
+export function JourneyReadiness({prompts,heading='Before our first conversation'}:{prompts:string[];heading?:string}) {
+  return <section className="grid gap-6 border-y border-white/15 py-8 md:grid-cols-[1fr_1.4fr] md:items-start">
+    <div><h2 className="text-3xl font-light text-white">{heading}</h2><p className="mt-3 text-sm leading-relaxed text-white/70">A few starting points help us tailor your options. It is fine if you have not decided everything yet.</p></div>
+    <ul className="space-y-3">{prompts.map(prompt=><li key={prompt} className="border-l border-[#D4AF37]/60 pl-4 text-sm leading-relaxed text-white/85">{prompt}</li>)}</ul>
+  </section>
+}
