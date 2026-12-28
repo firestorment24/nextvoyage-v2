@@ -123,22 +123,24 @@ export default function WebsiteAnalytics() {
   };
 
   if (!ready || !isPublicPage(pathname)) return null;
-  if (choice && !edit) return (
-    <button type="button" onClick={() => setEdit(true)}
-      className="fixed bottom-4 left-4 z-40 rounded border border-white/20 bg-[#111] px-3 py-2 text-xs text-[#D4AF37] hover:border-[#D4AF37] sm:bottom-8"
-    >Analytics preferences</button>
-  );
-
   return (
-    <aside aria-label="Website analytics preferences" className="fixed bottom-20 left-4 right-4 z-40 max-w-md border border-[#D4AF37]/50 bg-[#111] p-5 text-white shadow-lg sm:bottom-8 sm:right-auto">
-      <h2 className="text-base font-medium text-[#D4AF37]">Website analytics</h2>
-      <p className="mt-2 text-sm leading-relaxed text-white/80">With your permission, Google Analytics helps us understand visits, public collection and event interactions, campaign categories and confirmed inquiries when you return to a public page. Inquiry and private proposal pages are excluded from tracking. We never include form details or booking information in analytics events.</p>
-      <a className="mt-2 inline-block text-xs text-[#D4AF37] underline underline-offset-4" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information</a>
-      <a className="ml-3 mt-2 inline-block text-xs text-[#D4AF37] underline underline-offset-4" href="/legal/privacy">Privacy policy</a>
-      <div className="mt-4 flex flex-wrap gap-3">
-        <button type="button" onClick={() => choose('allow')} className="flex-1 border border-[#D4AF37] px-4 py-3 text-sm font-medium text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black">Allow analytics</button>
-        <button type="button" onClick={() => choose('deny')} className="flex-1 border border-[#D4AF37] px-4 py-3 text-sm font-medium text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black">Decline</button>
-      </div>
-    </aside>
+    <div className="mt-10 border-t border-white/10 pt-6">
+      <button type="button" onClick={() => setEdit((open) => !open)}
+        aria-expanded={edit} aria-controls="nv-analytics-preferences"
+        className="text-sm text-[#D4AF37] underline underline-offset-4 hover:text-white"
+      >Analytics preferences</button>
+      {edit && (
+        <aside aria-label="Website analytics preferences" id="nv-analytics-preferences" className="mt-4 max-w-xl border border-[#D4AF37]/40 bg-[#111] p-5 text-white">
+          <h2 className="text-base font-medium text-[#D4AF37]">Website analytics</h2>
+          <p className="mt-2 text-sm leading-relaxed text-white/80">With your permission, Google Analytics helps us understand visits, public collection and event interactions, campaign categories and confirmed inquiries when you return to a public page. Inquiry and private proposal pages are excluded from tracking. We never include form details or booking information in analytics events.</p>
+          <a className="mt-2 inline-block text-xs text-[#D4AF37] underline underline-offset-4" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information</a>
+          <a className="ml-3 mt-2 inline-block text-xs text-[#D4AF37] underline underline-offset-4" href="/legal/privacy">Privacy policy</a>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <button type="button" onClick={() => choose('allow')} className="flex-1 border border-[#D4AF37] px-4 py-3 text-sm font-medium text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black">Allow analytics</button>
+            <button type="button" onClick={() => choose('deny')} className="flex-1 border border-[#D4AF37] px-4 py-3 text-sm font-medium text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black">Decline</button>
+          </div>
+        </aside>
+      )}
+    </div>
   );
 }

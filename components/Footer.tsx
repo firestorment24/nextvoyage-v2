@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import WebsiteAnalytics from '@/components/WebsiteAnalytics';
 
 export default function Footer() {  
 return (  
@@ -141,6 +142,8 @@ Email
 </div>
 
 </div>
+
+<WebsiteAnalytics />
 
 <div className="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">  
 <p className="text-white/20 text-[10px] uppercase tracking-[0.2em] font-sans">  

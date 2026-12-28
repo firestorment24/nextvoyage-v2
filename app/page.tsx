@@ -3,7 +3,6 @@ import Link from 'next/link';
 import Image from 'next/image';  
 import TestimonialCarousel from '@/components/TestimonialCarousel';  
 import FirstConversationBlock from '@/components/FirstConversationBlock';  
-import SeasonalSpotlight from '@/components/SeasonalSpotlight';
 
 const partners = [  
   {  
@@ -182,7 +181,6 @@ export default function HomePage() {
       </section>
 
       {/* Seasonal Spotlight Carousel */}  
-      <SeasonalSpotlight />
 
       {/* Founder Section */}  
       <section className="mx-auto max-w-6xl border-b border-white/10 px-6 py-24">  
