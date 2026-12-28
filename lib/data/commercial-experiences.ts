@@ -60,3 +60,19 @@ export const EVENT_CONCEPTS: EventConcept[] = [
 ];
 export const eventPaths = EVENT_CONCEPTS.map(c=>'/events/experiences/'+c.slug);
 export const getEventConcept = (slug:string) => EVENT_CONCEPTS.find(c=>c.slug===slug);
+
+/** Editorial planning prompts; no supplier, inventory, price, or campaign promises. */
+export const COLLECTION_PLANNING: Record<string,{searchTitle:string;prompts:string[]}> = {
+  celebration:{searchTitle:'Luxury Milestone & Celebration Travel',prompts:['The occasion and the experience you want to remember','Whether shared accommodation or separate rooms suit your group','A comfortable total investment and how much time you want together']},
+  romance:{searchTitle:'Luxury Honeymoon & Anniversary Travel',prompts:['The balance of privacy, adventure and relaxation you both enjoy','Your preferred travel window and departure point','The experiences worth prioritizing within your total travel investment']},
+  ocean:{searchTitle:'Luxury Ocean, River & Expedition Cruises',prompts:['Your preferred ship atmosphere, cabin and itinerary pace','Time ashore, accessibility and embarkation arrangements','Whether to include hotel stays before or after the voyage']},
+  heritage:{searchTitle:'Luxury Cultural & Heritage Journeys',prompts:['The traditions, music, history or places you want to explore','How much guided discovery and independent time feel right','Travel dates, comfort needs and the travel investment you have in mind']},
+  sanctuary:{searchTitle:'Luxury Hotels, Villas & Wellness Retreats',prompts:['Your preferred setting, privacy and style of service','Whether a hotel, villa or retreat best suits your travel party','Time for dining, nature, restoration and optional local experiences']},
+  collective:{searchTitle:'Luxury Group, Affinity & Reunion Travel',prompts:['Your estimated group size, preferred dates and departure points','How rooming, shared experiences and individual downtime should work','Who will coordinate decisions and the approximate investment per traveler']},
+  holiday:{searchTitle:'Luxury Festive & Seasonal Journeys',prompts:['The traditions, climate or setting you would like to experience','Your ideal dates and any flexibility around peak periods','Travel party needs, festive dining and the overall investment range']},
+};
+export const EVENT_PLANNING = [
+  'Choose an event edition and travel dates, including any extra days.',
+  'Consider accommodation location, transport, group size and preferred pace.',
+  'Confirm admission separately through the organizer or authorized ticket provider before making nonrefundable travel commitments.',
+];

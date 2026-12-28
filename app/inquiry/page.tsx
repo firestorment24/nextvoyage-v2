@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useId, Children, cloneElement, isValidElement } from 'react';
 import Link from 'next/link';
 import { markConfirmedInquiry, isProduction } from '@/lib/website-analytics';  
 import { Cormorant_Garamond, Inter } from 'next/font/google';
@@ -65,7 +65,7 @@ export default function InquiryPage() {
   const [submitted, setSubmitted] = useState(false);  
   const [manifestId, setManifestId] = useState('');
   const [error, setError] = useState('');
-  const [previewMode,setPreviewMode] = useState(false);
+  const [previewMode,setPreviewMode] = useState(true);
   useEffect(() => {
     setPreviewMode(!isProduction(window.location.hostname));
     const params = new URLSearchParams(window.location.search);
@@ -75,7 +75,7 @@ export default function InquiryPage() {
   }, []);
 
   const update = (field: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {  
-    setForm({ ...form, [field]: e.target.value });  
+    setForm(previous => ({ ...previous, [field]: e.target.value }));  
   };
 
   const handleSubmit = async (e: React.FormEvent) => {  
@@ -164,21 +164,22 @@ export default function InquiryPage() {
           </h1>  
         </div>
 
+        <p style={{ color: '#bbb', fontSize: 15, lineHeight: 1.7, marginBottom: 24 }}>Start with your name and email. Share as much or as little of your travel preferences as you know; all other fields are optional. <Link href="/plan" style={{color:'#D4AF37',textDecoration:'underline'}}>Learn how your journey takes shape.</Link></p>
         {previewMode && <p role="status" style={{color:'#D4AF37',fontSize:14,lineHeight:1.6,marginBottom:24}}>Protected preview: inquiry submission is disabled. Please use sample preferences only.</p>}
         <form onSubmit={handleSubmit}>  
           {/* Section: Traveler Profile */}  
           <SectionTitle title="Traveler Profile" />
 
           <Field label="Full Name" required>  
-            <input type="text" value={form.name} onChange={update('name')} placeholder="Full name" required />  
+            <input type="text" value={form.name} onChange={update('name')} placeholder="Full name" autoComplete="name" required />  
           </Field>
 
           <div className="grid min-w-0 grid-cols-1 gap-0 sm:grid-cols-2 sm:gap-4">  
             <Field label="Email" required>  
-              <input type="email" value={form.email} onChange={update('email')} placeholder="Email address" required />  
+              <input type="email" value={form.email} onChange={update('email')} placeholder="Email address" autoComplete="email" required />  
             </Field>  
             <Field label="Phone">  
-              <input type="tel" value={form.phone} onChange={update('phone')} placeholder="Phone number" />  
+              <input type="tel" value={form.phone} onChange={update('phone')} placeholder="Phone number" autoComplete="tel" />  
             </Field>  
           </div>
 
@@ -228,7 +229,7 @@ export default function InquiryPage() {
           </Field>
 
           <Field label="Preferences & Constraints">  
-            <textarea rows={3} value={form.notes} onChange={update('notes')} placeholder="Any preferences, constraints, or details we should know..." style={{ resize: 'vertical' }} />  
+            <textarea rows={3} value={form.notes} onChange={update('notes')} placeholder="Travel preferences, interests or special occasions (no sensitive information)" style={{ resize: 'vertical' }} />  
           </Field>
 
           <p style={{ color: '#aaa', fontSize: 12, lineHeight: 1.6 }}>Please share travel preferences only. Passport, payment and other sensitive booking information are handled through Fora’s secure booking environment, not this inquiry form.</p>
@@ -271,16 +272,17 @@ function SectionTitle({ title }: { title: string }) {
   );  
 }
 
-function Field({ label, required, children }: { label: string; required?: boolean; children: React.ReactNode }) {  
+function Field({ label, required, children }: { label: string; required?: boolean; children: React.ReactNode }) {
+  const fieldId = useId();
   return (  
     <div style={{ marginBottom: 16 }}>  
-      <label style={{  
+      <label htmlFor={fieldId} style={{  
         display: 'block', fontSize: 11, color: '#888', letterSpacing: '0.08em',  
         textTransform: 'uppercase', marginBottom: 6,  
       }}>  
         {label}{required && <span style={{ color: '#D4AF37', marginLeft: 4 }}>*</span>}  
       </label>  
-      {children}  
+      {Children.map(children, child => isValidElement<{id?:string}>(child) ? cloneElement(child, {id:fieldId}) : child)}
       <style>{`  
         input, select, textarea {  
           width: 100%;  
@@ -290,13 +292,15 @@ function Field({ label, required, children }: { label: string; required?: boolea
           border-radius: 2px;  
           color: #EAEAEA;  
           font-family: ${inter.style.fontFamily};  
-          font-size: 14px;  
+          font-size: 16px;  
           outline: none;  
           transition: border-color 0.2s;  
           box-sizing: border-box;  
         }  
         input:focus, select:focus, textarea:focus {  
-          border-color: #D4AF37;  
+          border-color: #D4AF37;
+          outline: 1px solid #D4AF37;
+          outline-offset: 2px;
         }  
         input::placeholder, textarea::placeholder {  
           color: #444;  

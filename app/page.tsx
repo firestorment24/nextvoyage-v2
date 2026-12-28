@@ -1,4 +1,7 @@
-import React from 'react';  
+import React from 'react';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = { alternates: { canonical: '/' }, description: 'NexVoyage Collective is a private travel advisory for thoughtfully curated luxury cruises, distinctive hotels, celebrations and bespoke journeys.' };  
 import Link from 'next/link';  
 import Image from 'next/image';  
 import TestimonialCarousel from '@/components/TestimonialCarousel';  
@@ -155,8 +158,8 @@ export default function HomePage() {
           alt="NexVoyage Sanctuary"  
           fill  
           className="object-cover opacity-60"  
-          priority  
-          quality={100}  
+          preload
+          sizes="100vw"  
         />
 
         <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-black/45 to-black" />
@@ -180,7 +183,6 @@ export default function HomePage() {
         </div>  
       </section>
 
-      {/* Seasonal Spotlight Carousel */}  
 
       {/* Founder Section */}  
       <section className="mx-auto max-w-6xl border-b border-white/10 px-6 py-24">  
@@ -188,7 +190,7 @@ export default function HomePage() {
           <div className="relative mx-auto aspect-[3/4] w-full max-w-sm overflow-hidden md:mx-0">  
             <img  
               src="/api/image?url=https%3A%2F%2Fw0ijk7zmvlb7mxph.private.blob.vercel-storage.com%2FHeadshot%2FDaryl%2520Clark_Headshot.jpeg"  
-              alt="Daryl Clark"  
+              alt="Daryl Clark" loading="lazy" decoding="async"  
               className="absolute inset-0 h-full w-full object-cover grayscale transition-all duration-700 hover:grayscale-0"  
             />
 
@@ -265,7 +267,7 @@ export default function HomePage() {
                 className="group cursor-pointer space-y-4"  
               >  
                 <div className="relative aspect-[4/5] overflow-hidden">  
-                  <img  
+                  <img loading="lazy" decoding="async"
                     src={item.img}  
                     alt={item.name}  
                     className="absolute inset-0 h-full w-full object-cover transition-all duration-700 group-hover:scale-105"  
@@ -324,7 +326,7 @@ export default function HomePage() {
                 className="group cursor-pointer space-y-4"  
               >  
                 <div className="relative aspect-[4/5] overflow-hidden bg-white/5">  
-                  <img  
+                  <img loading="lazy" decoding="async"
                     src={item.image}  
                     alt={item.title}  
                     className="absolute inset-0 h-full w-full object-cover transition-all duration-700 group-hover:scale-105"  
