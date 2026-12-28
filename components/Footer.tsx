@@ -136,7 +136,7 @@ className="text-white/40 text-sm font-sans font-light hover:text-white transitio
 Email
 </a>
 </li>
-<li><a href="tel:+18135358059" className="text-white/60 text-sm font-sans hover:text-white">813-535-8059</a></li>  
+<li><a href="tel:+16562352212" className="text-white/60 text-sm font-sans hover:text-white">656-235-2212</a></li>  
 </ul>  
 </div>
 
