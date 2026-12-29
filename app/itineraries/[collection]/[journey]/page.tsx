@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: plan.intro,
     alternates: { canonical: plan.path },
     openGraph: { title: plan.title, description: plan.intro, url: plan.path, type: 'website',
-      ...(plan.image ? { images: [{ url: plan.image, alt: plan.alt }] } : {}) },
+      images: [{ url: plan.image, alt: plan.alt }] },
   };
 }
 
@@ -32,8 +32,8 @@ export default async function ItineraryPage({ params }: PageProps) {
   return (
     <main className="min-h-screen bg-[#0A0A0A] text-[#F4EFE6]">
       <header className="relative isolate flex min-h-[420px] items-end overflow-hidden border-b border-white/10 md:min-h-[520px]">
-        {plan.image && <img src={plan.image} alt={plan.alt} fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover" />}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/75 to-[#0A0A0A]/35" />
+        <img src={plan.image} alt={plan.alt} fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/65 to-[#0A0A0A]/20" />
         <div className="mx-auto w-full max-w-6xl px-6 pb-12 pt-36 md:px-12 md:pb-16">
           <Link href={plan.back} className="text-xs uppercase tracking-[0.14em] text-[#D4AF37] hover:underline">← {plan.collectionName}</Link>
           <p className="mt-8 text-xs uppercase tracking-[0.2em] text-[#D4AF37]">Curated itinerary</p>
@@ -68,7 +68,7 @@ export default async function ItineraryPage({ params }: PageProps) {
         <div className="mx-auto max-w-6xl px-6 py-12 md:px-12 md:py-16">
           <h2 className="font-serif text-3xl font-light md:text-4xl">Tailored to you</h2>
           <p className="mt-4 max-w-3xl text-sm leading-relaxed text-white/75 md:text-base">We will refine accommodations or vessel selection, transportation, experiences, dining, accessibility and the details that make this journey yours. This is an inspirational planning itinerary, not a quoted package or confirmed reservation. Dates, routes, event admission, schedules, prices, inclusions and availability are verified before a proposal is issued.</p>
-          {plan.image && <p className="mt-4 text-xs text-white/50">Photography illustrates the collection's travel style; the final property or experience will be confirmed separately.</p>}
+          <p className="mt-4 text-xs leading-relaxed text-white/50">Destination and experience photography is illustrative; specific properties, vessels and event access are confirmed separately. <a href={plan.source} target="_blank" rel="noopener noreferrer" className="text-[#D4AF37] hover:underline">Photo via Unsplash</a>.</p>
         </div>
       </section>
       <section aria-label="Journey inquiry" className="mx-auto max-w-4xl px-6 py-16 text-center md:py-24">

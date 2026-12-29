@@ -1,3 +1,4 @@
+import { itineraryHeroes } from '@/lib/data/itinerary-heroes';
 import { collectionEditorials } from '@/lib/data/collection-editorials';
 
 export const celebrationJourneys = [
@@ -1238,24 +1239,14 @@ const collections = [
     journeys: eventJourneys.map(j => ({ title: j.title, intro: j.body, image: j.image, alt: j.alt })) },
 ];
 
-// When collection imagery depicts a different specific destination, do not use it
-// as the itinerary's hero. Otherwise the original imagery illustrates the travel style.
-const noHero = new Set(['heritage/between-tradition-and-modern-life']);
-const specificImages: Record<string, { image: string; alt: string }> = {
-  'romance/coast-culture': { image: celebrationJourneys[2].image, alt: celebrationJourneys[2].alt },
-  'heritage/a-return-to-roots': { image: celebrationJourneys[4].image, alt: celebrationJourneys[4].alt },
-  'sanctuary/a-quieter-altitude': { image: '', alt: '' },
-  'sanctuary/a-private-place-to-gather': { image: celebrationJourneys[2].image, alt: celebrationJourneys[2].alt },
-  'collective/generations-at-sea': { image: collectionEditorials[1].hero, alt: collectionEditorials[1].heroAlt },
-};
-
 export const curatedItineraries = plans.map(([collection, title, duration, route, stay, days]) => {
   const group = collections.find(c => c.slug === collection);
   const card = group?.journeys.find(j => j.title === title);
   if (!group || !card) throw new Error('Missing journey card: ' + collection + '/' + title);
   const slug = journeySlug(title);
   const key = collection + '/' + slug;
-  const imagery = noHero.has(key) ? { image: '', alt: '' } : (specificImages[key] ?? { image: card.image, alt: card.alt });
+  const imagery = itineraryHeroes[key];
+  if (!imagery) throw new Error('Missing itinerary hero: ' + key);
   return {
     collection, slug, title, duration, route, stay, days, intro: card.intro, ...imagery,
     collectionName: group.name, back: group.path,
