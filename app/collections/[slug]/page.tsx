@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { journeyPath, journeySlug, findItinerary } from '@/lib/data/curated-itineraries';
 import { collectionEditorials, findCollection } from '@/lib/data/collection-editorials';
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -53,9 +54,26 @@ export default async function CollectionPage({ params }: PageProps) {
           <h1 className="mt-8 max-w-4xl text-4xl font-light leading-tight tracking-tight sm:text-5xl md:text-7xl">{collection.name}</h1>
           <p className="mt-4 max-w-3xl text-2xl font-serif font-light text-[#D4AF37] md:text-4xl">{collection.headline}</p>
           <p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-white/85 md:text-lg">{collection.intro}</p>
-          <Link data-nv-action="collection_select" data-nv-collection={collection.name} href={inquiry} className={`mt-8 ${primary}`}>Begin Your Journey</Link>
+          <Link href="#journeys" className={`mt-8 ${primary}`}>Explore Curated Itineraries</Link>
         </div>
       </section>
+
+      <section id="journeys" className="scroll-mt-24 mx-auto max-w-7xl px-6 py-16 md:px-12 md:py-24">
+        <h2 className="text-3xl font-light md:text-5xl">Curated Itineraries</h2>
+        <p className="mt-4 max-w-2xl font-sans text-base leading-relaxed text-white/70">Explore each day-by-day itinerary before starting a conversation. These are flexible planning concepts, not fixed packages.</p>
+        <div className="mt-10 grid gap-6 lg:grid-cols-3">
+          {collection.journeys.map(journey => (
+            <article key={journey.title} className="flex flex-col border border-white/15 bg-[#111111] p-7 transition-colors hover:border-[#D4AF37]/60">
+              <p className="font-sans text-xs uppercase tracking-[0.15em] text-[#D4AF37]">{journey.location}</p>
+              <h3 className="mt-4 text-2xl font-light">{journey.title}</h3>
+              <p className="mt-2 text-xs text-white/60">{findItinerary(collection.slug, journeySlug(journey.title))?.duration}</p>
+              <p className="mt-4 flex-1 font-sans text-sm leading-relaxed text-white/70">{journey.body}</p>
+              <Link href={journeyPath(collection.slug, journey.title)} aria-label={`View itinerary: ${journey.title}`} className="mt-7 border-t border-white/10 pt-5 font-sans text-xs uppercase tracking-[0.1em] text-[#D4AF37] hover:underline">View itinerary →</Link>
+            </article>
+          ))}
+        </div>
+      </section>
+
 
       <section className="mx-auto grid max-w-7xl gap-10 px-6 py-20 md:grid-cols-2 md:items-center md:px-12 md:py-28">
         <img src={collection.featureImage} alt={collection.featureAlt} loading="lazy" className="aspect-[4/3] w-full border border-white/10 object-cover" />
@@ -80,20 +98,6 @@ export default async function CollectionPage({ params }: PageProps) {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 py-20 md:px-12 md:py-28">
-        <h2 className="text-3xl font-light md:text-5xl">Journey Inspiration</h2>
-        <p className="mt-4 max-w-2xl font-sans text-base leading-relaxed text-white/70">These are starting points, not fixed packages. Each journey is designed around your preferences, dates and confirmed availability.</p>
-        <div className="mt-10 grid gap-6 lg:grid-cols-3">
-          {collection.journeys.map(journey => (
-            <article key={journey.title} className="flex flex-col border border-white/15 bg-[#111111] p-7 transition-colors hover:border-[#D4AF37]/60">
-              <p className="font-sans text-xs uppercase tracking-[0.15em] text-[#D4AF37]">{journey.location}</p>
-              <h3 className="mt-4 text-2xl font-light">{journey.title}</h3>
-              <p className="mt-4 flex-1 font-sans text-sm leading-relaxed text-white/70">{journey.body}</p>
-              <Link href={`/inquiry?collection=${encodeURIComponent(collection.name + ' — ' + journey.title)}`} data-nv-action="collection_select" data-nv-collection={collection.name} className="mt-7 border-t border-white/10 pt-5 font-sans text-xs uppercase tracking-[0.1em] text-[#D4AF37] hover:underline">Discuss this journey →</Link>
-            </article>
-          ))}
-        </div>
-      </section>
 
       <section className="border-y border-white/10 bg-[#111111]">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 py-20 md:grid-cols-2 md:px-12 md:py-28">

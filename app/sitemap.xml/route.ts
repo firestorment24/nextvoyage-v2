@@ -1,4 +1,5 @@
-import { NextResponse } from 'next/server'  
+import { NextResponse } from 'next/server'
+import { curatedItineraries } from '@/lib/data/curated-itineraries'  
 
 
 const BASE_URL = 'https://nexvoyagecollective.com'
@@ -30,7 +31,8 @@ const staticRoutes = [
 '/privacy',  
 '/privacy-policy',  
 '/terms',  
-'/terms-and-conditions',  
+'/terms-and-conditions',
+...curatedItineraries.map(journey => journey.path),  
 ]  
 
 export async function GET() {  
