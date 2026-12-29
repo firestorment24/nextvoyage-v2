@@ -59,7 +59,7 @@ const [isOpen, setIsOpen] = useState(false);
 return (  
 <>  
 {/* Top Header Bar */}  
-<header className="fixed top-0 left-0 w-full z-50 bg-transparent px-4 py-4">  
+<header className="fixed top-0 left-0 w-full z-50 border-b border-[#D4AF37]/15 bg-[#0A0A0A] px-4 py-4 sm:bg-[#0A0A0A]/95 sm:backdrop-blur-sm">  
 <div className="w-full flex items-center justify-between gap-3">  
 <Link  
 href="/"  

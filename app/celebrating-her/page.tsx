@@ -2,6 +2,7 @@ import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import CelebrationInquiry from '@/components/CelebrationInquiry';
+import { celebrationJourneys as journeys, journeyPath, journeySlug, findItinerary } from '@/lib/data/curated-itineraries';
 
 export const metadata: Metadata = {
   title: 'Celebrating Her | The Celebration Collection',
@@ -92,103 +93,6 @@ const collectionCategories = [
   },
 ];
 
-const journeys = [
-  {
-    number: '01',
-    title: 'Fifty & Unapologetic',
-    location: 'Mendoza, Argentina',
-    description:
-      'Vineyard estates, Andean landscapes, private tastings, spa time, and a chef-led birthday dinner.',
-    image: 'https://cdn.marblism.com/8f0Q4_uKAAF.webp',
-    alt: 'Women sharing an evening celebration at a candlelit vineyard table in Mendoza',
-  },
-  {
-    number: '02',
-    title: 'The Next Chapter',
-    location: 'Madeira, Portugal',
-    description:
-      'Ocean views, gardens, restorative wellness, private island experiences, and long-table dining.',
-    image:
-      'https://images.unsplash.com/photo-1683554824285-fd10843e764b?auto=format&fit=crop&w=1600&q=85',
-    alt: 'Madeira coastline with green cliffs and Atlantic ocean',
-  },
-  {
-    number: '03',
-    title: 'Sisterhood, Reimagined',
-    location: 'Puglia & Matera, Italy',
-    description:
-      'Masserias, private cooking, regional artisans, photography, and intimate cultural experiences.',
-    image: 'https://cdn.marblism.com/Ce0xq7Grwxi.webp',
-    alt: 'Women sharing wine on a sunlit terrace in Puglia',
-  },
-  {
-    number: '04',
-    title: 'Legacy in the Sacred Valley',
-    location: 'Peru',
-    description:
-      'A mother-daughter or multigenerational journey shaped around heritage, ritual, textiles, and meaningful time together.',
-    image: 'https://cdn.marblism.com/usud5-W9P1o.webp',
-    alt: 'Mother and daughter sharing a quiet moment in a luxury villa',
-  },
-  {
-    number: '05',
-    title: 'Sisterhood and Legacy',
-    location: 'Accra & Cape Coast, Ghana',
-    description:
-      'History, culture, music, design, and connection across Ghana’s Atlantic coast.',
-    image: 'https://cdn.marblism.com/uDxOTr-smRl.webp',
-    alt: 'Women gathering in a warm heritage courtyard in Ghana',
-  },
-  {
-    number: '06',
-    title: 'The Executive Reset',
-    location: 'SHA Wellness Mexico',
-    description:
-      'A restorative retreat focused on longevity, sleep, movement, wellness, and private strategic space.',
-    image:
-      'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1600&q=85',
-    alt: 'Quiet wellness interior with natural light',
-  },
-  {
-    number: '07',
-    title: 'The Adriatic Circle',
-    location: 'Montenegro, Croatia & Slovenia',
-    description:
-      'Private villas or small-yacht travel, coastal dining, design, and discreet service.',
-    image:
-      'https://images.unsplash.com/photo-1755507093082-b38c11286f38?auto=format&fit=crop&w=1600&q=85',
-    alt: 'Yachts anchored in the Bay of Kotor, Montenegro',
-  },
-  {
-    number: '08',
-    title: 'A Sixtieth Worth Crossing an Ocean For',
-    location: 'Sri Lanka',
-    description:
-      'Tea country, wildlife, heritage hotels, a private celebration dinner, and restorative stays.',
-    image:
-      'https://images.unsplash.com/photo-1559038297-5b37efcd59d4?auto=format&fit=crop&w=1600&q=85',
-    alt: 'Woman walking a path through a tea plantation in Nuwara Eliya, Sri Lanka',
-  },
-  {
-    number: '09',
-    title: 'The Celebration Voyage',
-    location: 'Explora Journeys',
-    description:
-      'A milestone sailing for approximately 8–30 women, with private dining, wellness, curated shore experiences, and one signature celebration evening.',
-    image: 'https://cdn.marblism.com/5OEF5lrLWhG.webp',
-    alt: 'Explora Journeys ships sailing together at sunset',
-  },
-  {
-    number: '10',
-    title: 'The Desert Chapter',
-    location: 'Abu Dhabi & the UAE',
-    description:
-      'Art, architecture, private desert dining, spa rituals, and a distinctive setting for a new chapter or executive retreat.',
-    image:
-      'https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=1600&q=85',
-    alt: 'Desert landscape beneath a warm evening sky',
-  },
-];
 
 const approachPoints = [
   'Sanctuaries selected around the people, the occasion, and the rhythm of the journey.',
@@ -273,14 +177,87 @@ export default function CelebratingHerPage() {
             </p>
 
             <Link
-              href="#inquiry"
+              href="#journeys"
               className="mt-10 inline-flex border border-[#D7B56D] px-7 py-4 font-sans text-[10px] uppercase tracking-[0.24em] text-[#D7B56D] transition-colors hover:bg-[#D7B56D] hover:text-[#071421]"
             >
-              Begin Designing Her Journey →
+              Explore Curated Itineraries →
             </Link>
           </div>
         </div>
       </section>
+
+      <section id="journeys" className="scroll-mt-24 border-y border-[#F4EFE6]/10 bg-[#0B1C2B]">
+        <div className="mx-auto max-w-7xl px-6 py-16 md:px-12 md:py-24">
+          <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <p className="font-sans text-[10px] uppercase tracking-[0.35em] text-[#D7B56D]">
+                Sample Invitations
+              </p>
+
+              <h2 className="mt-5 text-4xl font-light tracking-tight md:text-6xl">
+                The Signature
+                <span className="block text-[#D7B56D]">
+                  Journey Portfolio
+                </span>
+              </h2>
+            </div>
+
+            <p className="max-w-sm font-sans text-sm leading-relaxed text-[#F4EFE6]/50">
+              These are starting points: not packages. The final journey is
+              shaped around the people, the occasion, and the way the moment
+              should feel.
+            </p>
+          </div>
+
+          <div className="grid gap-7 md:grid-cols-2">
+            {journeys.map((journey) => (
+              <article
+                key={journey.number}
+                className="group overflow-hidden border border-[#F4EFE6]/10 bg-[#071421]"
+              >
+                <div className="relative aspect-[16/9] overflow-hidden">
+                  <img
+                    src={journey.image}
+                    alt={journey.alt}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#071421] via-transparent to-transparent" />
+
+                  <span className="absolute bottom-5 left-6 font-mono text-[10px] tracking-[0.25em] text-[#D7B56D]">
+                    {journey.number}
+                  </span>
+                </div>
+
+                <div className="p-7 md:p-8">
+                  <p className="font-sans text-[10px] uppercase tracking-[0.2em] text-[#D7B56D]">
+                    {journey.location}
+                  </p>
+
+                  <h3 className="mt-3 text-2xl font-light">
+                    {journey.title}
+                  </h3>
+
+                  <p className="mt-5 font-sans text-sm font-light leading-relaxed text-[#F4EFE6]/55">
+                    {journey.description}
+                  </p>
+                  <p className="mt-3 text-xs text-[#F4EFE6]/55">{findItinerary("celebration", journeySlug(journey.title))?.duration}</p>
+
+                  <Link
+                    href={journeyPath("celebration", journey.title)}
+                    aria-label={`View itinerary: ${journey.title}`}
+                    className="mt-6 inline-flex border-b border-[#D7B56D]/60 pb-1 font-sans text-[10px] uppercase tracking-[0.18em] text-[#D7B56D] transition-colors hover:text-white"
+                  >
+                    View itinerary →
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
 
       <section className="border-y border-[#F4EFE6]/10 bg-[#0B1C2B]">
         <div className="mx-auto max-w-4xl px-6 py-24 text-center md:px-12 md:py-32">
@@ -410,77 +387,6 @@ export default function CelebratingHerPage() {
         </div>
       </section>
 
-      <section className="border-y border-[#F4EFE6]/10 bg-[#0B1C2B]">
-        <div className="mx-auto max-w-7xl px-6 py-24 md:px-12 md:py-32">
-          <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <p className="font-sans text-[10px] uppercase tracking-[0.35em] text-[#D7B56D]">
-                Sample Invitations
-              </p>
-
-              <h2 className="mt-5 text-4xl font-light tracking-tight md:text-6xl">
-                The Signature
-                <span className="block text-[#D7B56D]">
-                  Journey Portfolio
-                </span>
-              </h2>
-            </div>
-
-            <p className="max-w-sm font-sans text-sm leading-relaxed text-[#F4EFE6]/50">
-              These are starting points: not packages. The final journey is
-              shaped around the people, the occasion, and the way the moment
-              should feel.
-            </p>
-          </div>
-
-          <div className="grid gap-7 md:grid-cols-2">
-            {journeys.map((journey) => (
-              <article
-                key={journey.number}
-                className="group overflow-hidden border border-[#F4EFE6]/10 bg-[#071421]"
-              >
-                <div className="relative aspect-[16/9] overflow-hidden">
-                  <img
-                    src={journey.image}
-                    alt={journey.alt}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#071421] via-transparent to-transparent" />
-
-                  <span className="absolute bottom-5 left-6 font-mono text-[10px] tracking-[0.25em] text-[#D7B56D]">
-                    {journey.number}
-                  </span>
-                </div>
-
-                <div className="p-7 md:p-8">
-                  <p className="font-sans text-[10px] uppercase tracking-[0.2em] text-[#D7B56D]">
-                    {journey.location}
-                  </p>
-
-                  <h3 className="mt-3 text-2xl font-light">
-                    {journey.title}
-                  </h3>
-
-                  <p className="mt-5 font-sans text-sm font-light leading-relaxed text-[#F4EFE6]/55">
-                    {journey.description}
-                  </p>
-
-                  <Link
-                    href={`/celebrating-her?journey=${encodeURIComponent(
-                      journey.title,
-                    )}#inquiry`}
-                    className="mt-6 inline-flex border-b border-[#D7B56D]/60 pb-1 font-sans text-[10px] uppercase tracking-[0.18em] text-[#D7B56D] transition-colors hover:text-white"
-                  >
-                    See how this could work for your group →
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <section className="mx-auto max-w-6xl px-6 py-24 md:px-12 md:py-32">
         <div className="max-w-3xl">
@@ -524,7 +430,7 @@ export default function CelebratingHerPage() {
 
       <section
         id="inquiry"
-        className="border-y border-[#F4EFE6]/10 bg-[#F4EFE6] text-[#071421]"
+        className="scroll-mt-24 border-y border-[#F4EFE6]/10 bg-[#F4EFE6] text-[#071421]"
       >
         <div className="mx-auto grid max-w-7xl gap-14 px-6 py-24 md:grid-cols-[0.8fr_1.2fr] md:px-12 md:py-32">
           <div>

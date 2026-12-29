@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { connection } from 'next/server';
 import { ALL_EVENTS } from '@/lib/data/events';  
 import EventLedger from '@/components/EventLedger';
+import { eventJourneys, journeyPath, journeySlug, findItinerary } from '@/lib/data/curated-itineraries';
 
 export const metadata: Metadata = {  
   title: 'The Event Ledger',
@@ -114,6 +115,24 @@ export default async function EventsPage() {
             proposal is released.  
           </p>  
         </header>
+
+        <section aria-labelledby="event-itineraries" className="space-y-6">
+          <div>
+            <h2 id="event-itineraries" className="text-3xl font-light text-white md:text-4xl">Curated Event Itineraries</h2>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/65">Explore how a gathering becomes a complete journey. The following ideas are not confirmed event packages; specific dates and admission are verified during planning.</p>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            {eventJourneys.map(journey => (
+              <article key={journey.title} className="flex flex-col border border-white/15 bg-[#111111] p-6">
+                <p className="text-xs uppercase tracking-wider text-[#C5A059]">{journey.location}</p>
+                <h3 className="mt-3 text-2xl font-light">{journey.title}</h3>
+                <p className="mt-2 text-xs text-white/60">{findItinerary("events", journeySlug(journey.title))?.duration}</p>
+                <p className="mt-4 flex-1 text-sm leading-relaxed text-white/70">{journey.body}</p>
+                <Link href={journeyPath("events", journey.title)} aria-label={`View itinerary: ${journey.title}`} className="mt-6 border-t border-white/10 pt-4 text-xs uppercase tracking-wider text-[#C5A059] hover:underline">View itinerary →</Link>
+              </article>
+            ))}
+          </div>
+        </section>
 
         <EventLedger events={ALL_EVENTS} sections={CATEGORY_SECTIONS} today={today} />
 
