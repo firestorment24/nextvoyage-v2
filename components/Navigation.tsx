@@ -11,11 +11,6 @@ path: '/celebrating-her',
 subtitle: 'The Celebration Collection',  
 },  
 {  
-name: 'The Holiday Collection',  
-path: '/holidays',  
-subtitle: 'Seasonal Journeys',  
-},  
-{  
 name: 'Event Ledger',  
 path: '/events',  
 subtitle: 'Global Gatherings',  

@@ -57,14 +57,6 @@ Celebrating Her
 </li>  
 <li>  
 <Link  
-href="/holidays"  
-className="text-white/40 text-sm font-sans font-light hover:text-white transition-colors"  
->  
-The Holiday Collection  
-</Link>  
-</li>  
-<li>  
-<Link  
 href="/events"  
 className="text-white/40 text-sm font-sans font-light hover:text-white transition-colors"  
 >  

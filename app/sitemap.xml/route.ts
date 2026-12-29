@@ -16,7 +16,6 @@ const staticRoutes = [
 '/private-client-partners',  
 '/events',
 '/collections',
-'/holidays',
 '/celebrating-her',  
 '/how-it-works',  
 '/collective',  
