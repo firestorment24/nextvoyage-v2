@@ -60,12 +60,14 @@ return (
 <>  
 {/* Top Header Bar */}  
 <header className="fixed top-0 left-0 w-full z-50 bg-transparent px-4 py-4">  
-<div className="w-full flex items-center justify-between">  
+<div className="w-full flex items-center justify-between gap-3">  
 <Link  
 href="/"  
-className="font-serif text-[#D4AF37] text-xl md:text-2xl tracking-[0.1em] md:tracking-[0.15em] uppercase hover:opacity-80 transition-opacity whitespace-nowrap overflow-hidden text-ellipsis mr-2"  
+aria-label="NexVoyage Collective"
+className="min-w-0 flex flex-col items-start gap-y-0.5 font-serif text-[#D4AF37] text-[15px] leading-tight tracking-[0.1em] uppercase hover:opacity-80 transition-opacity sm:flex-row sm:items-center sm:gap-x-2 sm:text-xl md:text-2xl md:tracking-[0.15em]"  
 >  
-NEXVOYAGE COLLECTIVE  
+<span className="whitespace-nowrap">NEXVOYAGE</span>
+<span className="whitespace-nowrap">COLLECTIVE</span>
 </Link>
 
 <button  
