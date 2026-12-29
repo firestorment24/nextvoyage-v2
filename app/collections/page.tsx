@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'Travel Collections',
-  description: 'Explore NexVoyage Collective’s tailored luxury travel collections: cruises, romance, celebrations, heritage, sanctuaries, groups and festive journeys.',
+  description: 'Explore NexVoyage Collective’s tailored luxury travel collections: cruises, romance, celebrations, heritage, sanctuaries, groups and global events.',
   alternates: { canonical: '/collections' },
 };
 
@@ -13,9 +13,8 @@ const collections = [
   { name: 'The Ocean Collection', description: 'Considered journeys by sea and river, from intimate expedition vessels to refined ocean cruises.' },
   { name: 'The Heritage Collection', description: 'Ancestral connections, cultural discovery and journeys that bring meaning to a place.' },
   { name: 'The Sanctuary Collection', description: 'Distinctive hotels, villas, private retreats and exceptional places to restore.', href: '/archive', image: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?w=1200&q=80' },
-  { name: 'The Collective Collection', description: 'Family reunions, affinity groups, executive retreats and shared celebrations.' },
-  { name: 'The Holiday Collection', description: 'Festive traditions, seasonal gatherings and a more considered way to mark the year.', href: '/holidays', image: 'https://images.unsplash.com/photo-1678364363146-d5745d65a36a?auto=format&fit=crop&w=1200&q=80' },
-  { name: 'The Event Ledger', description: 'Music, sport, culture and meaningful gatherings across the globe.', href: '/events' },
+  { name: 'The Collective Collection', description: 'Family reunions, affinity groups, executive retreats and shared celebrations.', image: 'https://cdn.marblism.com/uDxOTr-smRl.webp' },
+  { name: 'The Event Ledger', description: 'Music, sport, culture and meaningful gatherings across the globe.', href: '/events', image: 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=1200&q=80' },
 ];
 
 export default function CollectionsPage() {
